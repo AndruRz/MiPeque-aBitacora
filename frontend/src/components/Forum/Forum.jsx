@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { COMMENT_MAX_LENGTH } from '../../helpers/forum';
 import { friendlyError } from '../../helpers/general';
 import { useAuth } from '../../hooks/useAuth';
+import { emit } from '../../services/appEvents';
 import { useForum } from '../../hooks/useForum';
 import Button from '../Shared/Button';
 import Skeleton from '../Shared/Skeleton/Skeleton';
@@ -30,6 +31,7 @@ export default function Forum({ api, threadId, placeholder, listLabel }) {
     setSendError('');
     try {
       await forum.send(clean);
+      emit('comment:posted');
       setText('');
     } catch (error) {
       setSendError(friendlyError(error));

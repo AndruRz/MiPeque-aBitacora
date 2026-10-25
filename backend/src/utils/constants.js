@@ -13,4 +13,5 @@ export const COLLECTIONS = Object.freeze({
   // Próximos apartados:
   SIGHTINGS: 'sightings',
   SPECIES_CACHE: 'speciesCache',
+  AI_USAGE: 'aiUsage',
 });

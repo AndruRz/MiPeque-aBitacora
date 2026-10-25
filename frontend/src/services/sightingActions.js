@@ -1,3 +1,4 @@
+import { emit } from './appEvents';
 import { EMPTY_IDENTIFICATION, IDENTIFICATION, SYNC, VISIBILITY, newId } from '../helpers/sightings';
 import * as api from './sightingService';
 import * as store from './sightingStore';
@@ -23,10 +24,11 @@ async function removeRemote(sighting, offlineMessage) {
   }
 }
 
-export async function createSighting({ ownerUid, photos, location, species, notes, observedAt, visibility }) {
+export async function createSighting({ ownerUid, photos, location, species, aiSuggested = false, notes, observedAt, visibility }) {
   const id = newId();
   const now = nowIso();
 
+  const first = (await store.listSightings(ownerUid)).length === 0;
   for (const photo of photos) await store.savePhoto(photo.id, { full: photo.full, thumb: photo.thumb });
 
   const record = {
@@ -40,7 +42,11 @@ export async function createSighting({ ownerUid, photos, location, species, note
     location,
     locationProtected: false,
     species,
-    identification: species ? { status: IDENTIFICATION.MANUAL, source: 'user', suggestions: [] } : { ...EMPTY_IDENTIFICATION },
+    identification: species
+      ? aiSuggested
+        ? { status: IDENTIFICATION.AI_SUGGESTED, source: 'ai', suggestions: [] }
+        : { status: IDENTIFICATION.MANUAL, source: 'user', suggestions: [] }
+      : { ...EMPTY_IDENTIFICATION },
     notes,
     observedAt,
     createdAt: now,
@@ -48,6 +54,7 @@ export async function createSighting({ ownerUid, photos, location, species, note
   };
 
   await store.saveSighting(record);
+  emit('sighting:created', { first });
   if (visibility !== VISIBILITY.DEVICE) syncLater(ownerUid);
   return record;
 }
@@ -64,7 +71,8 @@ export async function editSighting(id, changes) {
 }
 
 /** Elige o quita la especie. Sin especie, la identificación vuelve a "sin identificar". */
-export function setSpecies(sighting, species) {
+export async function setSpecies(sighting, species) {
+  if (species) emit('species:set', { speciesId: species.id });
   return editSighting(sighting.id, {
     species,
     identification: species
@@ -100,7 +108,9 @@ export function applyAiSuggestion(sighting, suggestion) {
 export async function changeVisibility(sighting, next) {
   if (next === sighting.visibility) return sighting;
 
-  if (next !== VISIBILITY.DEVICE) return editSighting(sighting.id, { visibility: next });
+  if (next !== VISIBILITY.DEVICE) {
+    return editSighting(sighting.id, next === VISIBILITY.PUBLIC ? { visibility: next } : { visibility: next, publishedAnnounced: false });
+  }
 
   // Pasar a "solo en este celular": las fotos tienen que estar aquí, porque se borran de la nube
   const present = await Promise.all(sighting.photos.map((photo) => store.hasPhoto(photo.id)));

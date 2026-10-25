@@ -33,9 +33,9 @@ export const setSessionExpiredHandler = (fn) => {
   onSessionExpired = fn;
 };
 
-async function send(path, { method = 'GET', body, token } = {}) {
+async function send(path, { method = 'GET', body, token, timeoutMs = TIMEOUT_MS } = {}) {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   let response;
   try {
     response = await fetch(`${BASE_URL}${path}`, {

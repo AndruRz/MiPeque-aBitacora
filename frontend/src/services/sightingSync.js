@@ -1,5 +1,6 @@
 import { SYNC, VISIBILITY } from '../helpers/sightings';
 import { ApiError } from './api';
+import { emit } from './appEvents';
 import * as api from './sightingService';
 import * as store from './sightingStore';
 
@@ -46,6 +47,7 @@ async function syncOne(id) {
     if (!snapshot || snapshot.visibility === VISIBILITY.DEVICE) return;
 
     const saved = await api.putSighting(snapshot);
+    const announce = snapshot.visibility === VISIBILITY.PUBLIC && !snapshot.publishedAnnounced;
     await store.updateSighting(id, (latest) => {
       // si la persona cambió algo mientras se subía, queda pendiente para otra vuelta
       const editedMeanwhile = latest.updatedAt !== snapshot.updatedAt;
@@ -54,10 +56,12 @@ async function syncOne(id) {
         species: editedMeanwhile ? latest.species : (saved.species ?? null),
         locationProtected: saved.locationProtected,
         remoteUpdatedAt: saved.updatedAt,
+        publishedAnnounced: announce ? true : latest.publishedAnnounced,
         syncStatus: editedMeanwhile ? SYNC.PENDING : SYNC.SYNCED,
         syncError: null,
       };
     });
+    if (announce) emit('sighting:published', { id });
   } catch (error) {
     await store.updateSighting(id, (latest) => ({
       ...latest,

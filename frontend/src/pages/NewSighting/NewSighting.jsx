@@ -5,6 +5,7 @@ import Banner from '../../components/Shared/Banner';
 import Button from '../../components/Shared/Button';
 import Screen from '../../components/Shared/Screen';
 import TextField from '../../components/Shared/TextField';
+import AiAskCompanion from '../../components/Sightings/AiAskCompanion/AiAskCompanion';
 import LocationPicker from '../../components/Sightings/LocationPicker/LocationPicker';
 import PhotoPicker from '../../components/Sightings/PhotoPicker/PhotoPicker';
 import SpeciesPicker from '../../components/Sightings/SpeciesPicker/SpeciesPicker';
@@ -42,7 +43,8 @@ export default function NewSighting() {
   const [geo, setGeo] = useState({ status: 'loading', message: '' });
   const [focusToken, setFocusToken] = useState(0);
 
-  const [species, setSpecies] = useState(null);
+  const [species, setSpeciesValue] = useState(null);
+  const [aiPicked, setAiPicked] = useState(false);
   const [observedAt, setObservedAt] = useState(() => toDatetimeLocal());
   const [notes, setNotes] = useState('');
   const [visibility, setVisibility] = useState(VISIBILITY.PRIVATE);
@@ -128,6 +130,25 @@ export default function NewSighting() {
     setGeo((current) => (current.status === 'error' ? { status: 'ok', message: '' } : current));
   };
 
+  const setSpecies = (next) => {
+    setSpeciesValue(next);
+    setAiPicked(false);
+  };
+
+  const acceptAiSuggestion = (suggestion) => {
+    setSpeciesValue({
+      id: suggestion.speciesId,
+      scientificName: suggestion.scientificName,
+      commonName: suggestion.commonName ?? null,
+      group: suggestion.group ?? null,
+      photoUrl: suggestion.photo?.thumb ?? null,
+    });
+    setAiPicked(true);
+  };
+
+  const focusSpeciesPicker = () =>
+    document.getElementById('species-picker')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
   const canSave = photos.length > 0 && !processing && !saving;
 
   const save = async (event) => {
@@ -143,6 +164,7 @@ export default function NewSighting() {
         photos,
         location,
         species,
+        aiSuggested: aiPicked,
         notes: notes.trim(),
         observedAt: (Number.isNaN(when.getTime()) ? new Date() : when).toISOString(),
         visibility,
@@ -189,7 +211,11 @@ export default function NewSighting() {
         </Section>
 
         <Section title="¿Qué viste?">
-          <SpeciesPicker value={species} onChange={setSpecies} />
+          <div id="species-picker">
+            <SpeciesPicker value={species} onChange={setSpecies} />
+          </div>
+          {aiPicked && species && <p className={styles.hint}>Sugerido por tu compañero. Podrás confirmarlo después en el avistamiento.</p>}
+          <AiAskCompanion photo={photos[0]} onAccept={acceptAiSuggestion} onPickManual={focusSpeciesPicker} />
         </Section>
 
         <Section title="Detalles">

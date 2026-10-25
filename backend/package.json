@@ -11,7 +11,10 @@
   "scripts": {
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
-    "make-admin": "node scripts/make-admin.js"
+    "make-admin": "node scripts/make-admin.js",
+    "ai:check": "node scripts/ai-check.js",
+    "ai:identify": "node scripts/ai-identify.js",
+    "test": "node --test \"tests/**/*.test.js\""
   },
   "dependencies": {
     "cors": "^2.8.5",

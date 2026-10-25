@@ -1,14 +1,18 @@
 import { useNavigate } from 'react-router-dom';
+import ProgressCard from '../../components/Companion/ProgressCard';
+import VoiceToggle from '../../components/Companion/VoiceToggle';
 import Screen from '../../components/Shared/Screen';
 import Button from '../../components/Shared/Button';
 import { getCompanion } from '../../helpers/companions';
 import { useAuth } from '../../hooks/useAuth';
+import { useProgress } from '../../hooks/useProgress';
 import styles from './Profile.module.scss';
 
 export default function Profile() {
   const navigate = useNavigate();
   const { user, isAdmin, logout } = useAuth();
   const companion = getCompanion(user?.companion);
+  const progress = useProgress(user);
 
   return (
     <Screen
@@ -39,6 +43,10 @@ export default function Profile() {
           </p>
         )}
       </header>
+
+      <ProgressCard progress={progress} companionId={user?.companion} />
+
+      <VoiceToggle companionId={user?.companion} />
 
       <dl className={styles.list}>
         {user?.age ? (

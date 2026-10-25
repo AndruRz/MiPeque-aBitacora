@@ -210,7 +210,9 @@ export default function SightingDetail() {
 
           {mine && (
             <>
-              <SpeciesPicker value={species} disabled={busy} onChange={(next) => run(() => setSpecies(sighting, next))} />
+              <div id="species-picker">
+                <SpeciesPicker value={species} disabled={busy} onChange={(next) => run(() => setSpecies(sighting, next))} />
+              </div>
 
               {identification.status === IDENTIFICATION.AI_SUGGESTED && (
                 <Button loading={busy} onClick={() => run(() => confirmIdentification(sighting))}>
@@ -218,7 +220,11 @@ export default function SightingDetail() {
                 </Button>
               )}
 
-              <AiSuggestion photo={sighting.photos[0]} onAccept={(suggestion) => run(() => applyAiSuggestion(sighting, suggestion))} />
+              <AiSuggestion
+                photo={sighting.photos[0]}
+                onAccept={(suggestion) => run(() => applyAiSuggestion(sighting, suggestion))}
+                onPickManual={() => document.getElementById('species-picker')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
+              />
             </>
           )}
         </Section>

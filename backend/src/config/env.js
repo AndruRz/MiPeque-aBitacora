@@ -24,6 +24,16 @@ export const env = {
   },
   ai: {
     geminiApiKey: get('GEMINI_API_KEY'),
+    identifyEnabled: get('AI_IDENTIFY_ENABLED', 'true') !== 'false',
+    visionModel: get('GEMINI_VISION_MODEL', 'gemini-3.8-flash'),
+    timeoutMs: Number(get('GEMINI_TIMEOUT_MS', '25000')),
+    thinkingBudget: get('GEMINI_THINKING_BUDGET'),
+    minConfidence: Number(get('AI_MIN_CONFIDENCE', '0.35')),
+    identifyPerMinute: Number(get('AI_IDENTIFY_PER_MINUTE', '3')),
+    identifyPerDay: Number(get('AI_IDENTIFY_PER_DAY', '15')),
+    dailyLimit: Number(get('GEMINI_DAILY_LIMIT', '0')),
+    cacheHours: Number(get('AI_CACHE_HOURS', '24')),
+    photoMaxWidth: Number(get('AI_PHOTO_MAX_WIDTH', '1024')),
   },
   species: {
     userAgent: get('SPECIES_USER_AGENT', 'BioCali/0.1 (proyecto academico, Universidad Autonoma de Occidente)'),

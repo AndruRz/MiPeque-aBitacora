@@ -1,0 +1,15 @@
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius);
+}
+
+.text {
+  margin: 0 0 4px;
+  color: var(--color-charcoal);
+  font-size: 15px;
+  line-height: 1.45;
+}

@@ -1,0 +1,56 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 16px;
+  border: 2px solid rgb(255 255 255 / 22%);
+  border-radius: var(--radius);
+  background: rgb(255 255 255 / 7%);
+  animation: appear 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.names {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.common {
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.scientific {
+  color: rgb(255 255 255 / 65%);
+  font-size: 14px;
+  font-style: italic;
+}
+
+.confidence {
+  color: rgb(255 255 255 / 65%);
+  font-size: 14px;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item {
+    animation: none;
+  }
+}

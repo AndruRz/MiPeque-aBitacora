@@ -119,3 +119,24 @@ export async function getCurrentPosition() {
     throw toGeoError(error);
   }
 }
+
+const AI_MAX_SIDE = 1024;
+
+const blobToBase64 = (blob) =>
+  new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result).split(',')[1] ?? '');
+    reader.onerror = () => reject(new CaptureError('IMAGE', 'No pudimos preparar la foto para la IA.'));
+    reader.readAsDataURL(blob);
+  });
+
+export async function prepareForAi(blob) {
+  const image = await loadImage(blob);
+  let quality = 0.8;
+  let rendered = await render(image, AI_MAX_SIDE, quality);
+  while (rendered.blob.size > 600 * 1024 && quality > 0.4) {
+    quality -= 0.15;
+    rendered = await render(image, AI_MAX_SIDE, quality);
+  }
+  return { image: await blobToBase64(rendered.blob), mimeType: 'image/jpeg' };
+}

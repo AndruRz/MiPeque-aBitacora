@@ -1,18 +1,17 @@
+import CompanionFace from '../Companion/CompanionFace';
 import { getCompanion } from '../../helpers/companions';
 import { tipOfTheDay } from '../../helpers/companionTips';
 import styles from './CompanionTip.module.scss';
 
-/** Consejo del día de tu compañero (cambia una vez al día). */
-export default function CompanionTip({ companionId }) {
+/** El compañero en el "escenario" del Inicio: su cara grande y su consejo del día en un globo de diálogo. */
+export default function CompanionTip({ companionId, pose = 'habla_abierta' }) {
   const companion = getCompanion(companionId);
   if (!companion) return null;
 
   return (
-    <section className={styles.card} aria-label={`Consejo de ${companion.name}`}>
-      <div className={styles.avatar} style={{ backgroundColor: companion.background, borderColor: companion.accent }} aria-hidden="true">
-        <img src={companion.image} alt="" width="64" height="64" />
-      </div>
-      <div className={styles.body}>
+    <section className={styles.stage} aria-label={`Consejo de ${companion.name}`}>
+      <CompanionFace companionId={companionId} pose={pose} size={96} alt={`${companion.name}, tu compañero`} />
+      <div className={styles.bubble}>
         <p className={styles.who}>{companion.name} te aconseja hoy</p>
         <p className={styles.text}>{tipOfTheDay(companionId)}</p>
       </div>

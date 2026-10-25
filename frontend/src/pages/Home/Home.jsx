@@ -1,4 +1,6 @@
 import { useNavigate } from 'react-router-dom';
+import MissionCard from '../../components/Companion/MissionCard';
+import ProgressCard from '../../components/Companion/ProgressCard';
 import CompanionTip from '../../components/Home/CompanionTip';
 import CuriosityCard from '../../components/Home/CuriosityCard';
 import NearbyDiscoveries from '../../components/Home/NearbyDiscoveries';
@@ -8,6 +10,7 @@ import { firstName } from '../../helpers/general';
 import { useAuth } from '../../hooks/useAuth';
 import { useMySightings } from '../../hooks/useMySightings';
 import { useMyZone } from '../../hooks/useMyZone';
+import { useProgress } from '../../hooks/useProgress';
 import { useResource } from '../../hooks/useResource';
 import { fetchPublicSightings } from '../../services/sightingService';
 import styles from './Home.module.scss';
@@ -30,6 +33,7 @@ export default function Home() {
   const navigate = useNavigate();
   const { user } = useAuth();
   const mine = useMySightings(user.uid);
+  const progress = useProgress(user);
   const recent = useResource(loadRecent, user.uid);
 
   // el avistamiento más reciente con ubicación sirve de respaldo si no hay GPS
@@ -42,6 +46,10 @@ export default function Home() {
         <h1 className={styles.title}>¡Hola, {firstName(user?.displayName)}!</h1>
 
         <CompanionTip companionId={user?.companion} />
+
+        <MissionCard progress={progress} companionId={user?.companion} />
+
+        <ProgressCard progress={progress} companionId={user?.companion} compact />
 
         <Section title="Curiosidad de la naturaleza">
           <CuriosityCard />

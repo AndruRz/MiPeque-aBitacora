@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { IDENTIFICATION_STATUS, MAX_PHOTOS, VISIBILITY } from '../utils/sightings.js';
+import { COMPANION_IDS } from '../services/ai/personas/personas.js';
 
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -62,7 +63,15 @@ export const listPublicQuerySchema = z.object({
 
 export const signUploadSchema = z.object({ photoId: uuid });
 
-/** POST /ai/identify (el hueco de IA: por ahora solo valida la forma de la petición). */
+const companionId = z.enum(COMPANION_IDS).optional();
+
 export const identifySchema = z.object({
   photoUrl: z.string().url('Foto no válida').max(500),
+  companion: companionId,
+});
+
+export const identifyImageSchema = z.object({
+  image: z.string().min(100).max(950000),
+  mimeType: z.enum(['image/jpeg', 'image/png', 'image/webp']),
+  companion: companionId,
 });

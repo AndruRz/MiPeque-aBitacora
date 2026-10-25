@@ -8,8 +8,7 @@ import {
 } from 'ionicons/icons';
 import { displayName } from './species';
 
-/** Pon en true cuando el backend (services/ai/identification.service.js) ya devuelva sugerencias. */
-export const AI_IDENTIFY_ENABLED = false;
+export const AI_IDENTIFY_ENABLED = true;
 
 export const MAX_PHOTOS = 3;
 export const NOTES_MAX_LENGTH = 500;
