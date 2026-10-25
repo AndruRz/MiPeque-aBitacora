@@ -1,0 +1,11 @@
+.top {
+  display: flex;
+  margin: 0 0 8px -8px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-bottom: 16px;
+}

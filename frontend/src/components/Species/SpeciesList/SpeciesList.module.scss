@@ -1,0 +1,20 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notice {
+  margin: 12px 0 0;
+  color: var(--color-error-text);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.more {
+  margin-top: 16px;
+}

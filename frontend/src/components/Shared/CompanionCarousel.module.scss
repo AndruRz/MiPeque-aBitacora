@@ -1,0 +1,144 @@
+.carousel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.stage {
+  position: relative;
+}
+
+.track {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.slide {
+  box-sizing: border-box;
+  display: flex;
+  flex: 0 0 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 0 44px;
+  text-align: center;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+.image {
+  display: block;
+  width: 200px;
+  height: 200px;
+  max-width: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.name {
+  margin: 4px 0 0;
+  color: var(--color-charcoal);
+  font-size: 40px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.tag {
+  margin: 0;
+  padding: 4px 14px;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  background: var(--color-paper-white);
+  color: var(--color-charcoal);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.story {
+  max-width: 300px;
+  min-height: 5.6em; // reserva 4 líneas: el botón de abajo no salta entre tarjetas
+  margin: 0;
+  color: var(--color-charcoal);
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.arrow {
+  position: absolute;
+  top: 80px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--color-line);
+  border-radius: 50%;
+  background: var(--color-paper-white);
+  color: var(--color-pencil-gray);
+  font-size: 22px;
+  cursor: pointer;
+
+  &:disabled {
+    visibility: hidden;
+  }
+}
+
+.prev {
+  left: -8px;
+}
+
+.next {
+  right: -8px;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  transition:
+    width 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.dotActive {
+  width: 28px;
+  background: var(--accent);
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}

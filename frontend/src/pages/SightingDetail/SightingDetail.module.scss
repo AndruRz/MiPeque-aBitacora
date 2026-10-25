@@ -1,0 +1,122 @@
+.top {
+  display: flex;
+  margin: 0 0 8px -8px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-bottom: 16px;
+}
+
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hero {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.thumbs {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.thumb {
+  display: block;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+.thumbActive {
+  border-color: var(--color-eager-green);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.title {
+  margin: 0;
+  color: var(--color-charcoal);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.scientific {
+  margin: 0;
+  color: var(--color-pencil-gray);
+  font-size: 17px;
+  font-style: italic;
+}
+
+.meta {
+  margin: 0;
+  color: var(--color-pencil-gray);
+  font-size: 15px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sectionTitle {
+  margin: 0;
+  color: var(--color-charcoal);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.notes {
+  margin: 0;
+  color: var(--color-charcoal);
+  font-size: 17px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.note {
+  margin: 0;
+  color: var(--color-pencil-gray);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.inlineAction {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-spark-blue);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}

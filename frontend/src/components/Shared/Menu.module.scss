@@ -1,0 +1,33 @@
+/* Barra flotante, blanca y redondeada */
+.bar {
+  --background: var(--color-paper-white);
+  --border: 0;
+
+  box-sizing: border-box;
+  height: 64px;
+  margin: 0 12px calc(10px + env(safe-area-inset-bottom, 0px));
+  border: 2px solid var(--color-line);
+  border-radius: 20px;
+  contain: none;
+  overflow: hidden;
+}
+
+.btn {
+  --color: var(--color-pencil-gray);
+  --color-selected: var(--color-eager-green);
+  --background: transparent;
+  --padding-top: 6px;
+  --padding-bottom: 6px;
+
+  font-size: 24px;
+}
+
+.label {
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.btn:global(.tab-selected) .label {
+  color: var(--color-charcoal);
+}

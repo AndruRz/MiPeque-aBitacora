@@ -1,0 +1,25 @@
+.top {
+  min-height: 44px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.title {
+  margin: 0 0 4px;
+  color: var(--color-charcoal);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.body {
+  margin: 0;
+  color: var(--color-charcoal);
+  font-size: 15px;
+  line-height: 1.35;
+}

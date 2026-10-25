@@ -1,0 +1,39 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.item {
+  box-sizing: border-box;
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius);
+}
+
+.summary {
+  padding: 14px 16px;
+  color: var(--color-charcoal);
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.text {
+  margin: 0;
+  padding: 0 16px 16px;
+  color: var(--color-charcoal);
+  font-size: 17px;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+.credit {
+  margin: 4px 0 0;
+  color: var(--color-pencil-gray);
+  font-size: 13px;
+
+  a {
+    color: var(--color-spark-blue);
+    font-weight: 700;
+  }
+}

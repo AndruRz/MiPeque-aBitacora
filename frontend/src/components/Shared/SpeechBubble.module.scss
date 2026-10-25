@@ -1,0 +1,39 @@
+.bubble {
+  position: relative;
+  box-sizing: border-box;
+  max-width: 340px;
+  margin: 0;
+  padding: 16px 20px;
+  border: 2px solid var(--color-line);
+  border-radius: 16px;
+  background: var(--color-paper-white);
+  color: var(--color-charcoal);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    border-style: solid;
+    border-color: transparent;
+    transform: translateX(-50%);
+  }
+
+  // borde de la cola
+  &::before {
+    bottom: -14px;
+    border-width: 14px 12px 0;
+    border-top-color: var(--color-line);
+  }
+
+  // relleno de la cola
+  &::after {
+    bottom: -11px;
+    border-width: 12px 10px 0;
+    border-top-color: var(--color-paper-white);
+  }
+}

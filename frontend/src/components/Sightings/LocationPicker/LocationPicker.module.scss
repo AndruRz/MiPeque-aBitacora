@@ -1,0 +1,11 @@
+.wrap {
+  position: relative;
+}
+
+.map {
+  box-sizing: border-box;
+  width: 100%;
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}

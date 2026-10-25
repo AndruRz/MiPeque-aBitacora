@@ -1,0 +1,12 @@
+node_modules/
+dist/
+build/
+.env
+.env.*
+!.env.example
+secrets/*
+!secrets/.gitkeep
+serviceAccountKey*.json
+*.log
+.DS_Store
+.vscode/

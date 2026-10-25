@@ -1,0 +1,78 @@
+/*
+ * Tokens tomados de DESIGN_Doulingo.md.
+ * Los marcados "propio" no existen en ese archivo (no define estados de hover,
+ * error ni selección), así que se derivan de la misma paleta.
+ */
+:root {
+  --color-eager-green: #58cc02;
+  --color-storybook-green: #d7ffb8;
+  --color-spark-blue: #1cb0f6;
+  --color-fresh-leaf: #a5ed6e;
+  --color-night-ink: #000437;
+  --color-paper-white: #ffffff;
+  --color-charcoal: #4b4b4b;
+  --color-pencil-gray: #777777;
+  --color-faded-gray: #afafaf;
+
+  --color-green-press: #4cb000; /* propio: botón verde presionado */
+  --color-line: #e5e5e5; /* propio: bordes suaves, pista de progreso */
+  --color-surface: #f7f7f7; /* propio: fondo de inputs */
+  --color-blue-tint: #ddf4ff; /* propio: selección / presionado secundario */
+  --color-error: #ff4b4b; /* propio */
+  --color-error-tint: #ffdfe0; /* propio */
+  --color-error-text: #c62828; /* propio */
+
+  --font-sans: 'Nunito', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --radius: 12px;
+
+  /* Variables de Ionic apuntando a nuestra paleta */
+  --ion-background-color: #ffffff;
+  --ion-text-color: #4b4b4b;
+  --ion-font-family: var(--font-sans);
+  --ion-color-primary: #58cc02;
+}
+
+html,
+body {
+  background: var(--color-paper-white);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+}
+
+ion-content {
+  --background: #ffffff;
+}
+
+/* Oculta la barra de desplazamiento (el scroll sigue funcionando con dedo, rueda o teclado) */
+ion-content::part(scroll) {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+ion-content::part(scroll)::-webkit-scrollbar {
+  display: none;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-spark-blue);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

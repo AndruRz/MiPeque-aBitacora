@@ -1,0 +1,26 @@
+.title {
+  margin: 24px 0 12px;
+  color: var(--color-charcoal);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.badge {
+  margin: 0 0 12px;
+  padding: 6px 16px;
+  border: 2px solid var(--color-line);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-charcoal);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.lead {
+  max-width: 300px;
+  margin: 0;
+  color: var(--color-pencil-gray);
+  font-size: 17px;
+  line-height: 1.4;
+}

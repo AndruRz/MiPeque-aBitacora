@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+!.env.example
+
+# Credenciales privadas: NUNCA se suben a Git
+secrets/*
+!secrets/.gitkeep
+serviceAccountKey*.json
+
+*.log
+.DS_Store

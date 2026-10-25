@@ -1,0 +1,10 @@
+.banner {
+  padding: 12px 16px;
+  border: 2px solid var(--color-error);
+  border-radius: var(--radius);
+  background: var(--color-error-tint);
+  color: var(--color-error-text);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+}

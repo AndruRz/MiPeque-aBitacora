@@ -1,0 +1,24 @@
+.box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 0;
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  color: var(--color-charcoal);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.text {
+  max-width: 300px;
+  margin: 0;
+  color: var(--color-pencil-gray);
+  font-size: 17px;
+  line-height: 1.4;
+}

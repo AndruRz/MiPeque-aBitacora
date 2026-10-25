@@ -1,0 +1,12 @@
+rules_version = '2';
+
+// Punto de partida: Firestore solo se toca desde el backend (Admin SDK, que ignora estas reglas).
+// Así nadie puede leer ni escribir directamente desde el navegador o la app.
+// Si más adelante el frontend lee Firestore directo, se abren colecciones concretas aquí.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

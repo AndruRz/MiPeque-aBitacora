@@ -1,0 +1,22 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 2px solid var(--color-faded-gray);
+  border-radius: var(--radius);
+  color: var(--color-spark-blue);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}

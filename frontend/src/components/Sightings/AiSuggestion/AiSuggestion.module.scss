@@ -1,0 +1,48 @@
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.note {
+  margin: 0;
+  color: var(--color-pencil-gray);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 14px;
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius);
+}
+
+.names {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.common {
+  color: var(--color-charcoal);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.confidence {
+  color: var(--color-pencil-gray);
+  font-size: 14px;
+}

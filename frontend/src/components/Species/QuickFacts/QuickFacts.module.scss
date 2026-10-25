@@ -1,0 +1,37 @@
+.list {
+  box-sizing: border-box;
+  margin: 0;
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 16px;
+  padding: 12px 16px;
+
+  & + & {
+    border-top: 2px solid var(--color-line);
+  }
+
+  dt {
+    color: var(--color-pencil-gray);
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--color-charcoal);
+    font-size: 17px;
+    font-weight: 700;
+    text-align: right;
+  }
+}
+
+.italic {
+  font-style: italic;
+}

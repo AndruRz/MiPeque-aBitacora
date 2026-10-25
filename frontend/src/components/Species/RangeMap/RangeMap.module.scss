@@ -1,0 +1,44 @@
+.figure {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+}
+
+.map {
+  box-sizing: border-box;
+  width: 100%;
+  height: 260px;
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  color: var(--color-pencil-gray);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.range {
+  background: var(--color-eager-green);
+}
+
+.points {
+  background: var(--color-spark-blue);
+}
