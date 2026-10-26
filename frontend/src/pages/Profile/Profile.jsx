@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import ProgressCard from '../../components/Companion/ProgressCard';
-import VoiceToggle from '../../components/Companion/VoiceToggle';
+import { settingsOutline } from 'ionicons/icons';
+import SettingsRow from '../../components/Settings/SettingsRow';
 import Screen from '../../components/Shared/Screen';
 import Button from '../../components/Shared/Button';
 import { getCompanion } from '../../helpers/companions';
@@ -46,7 +47,14 @@ export default function Profile() {
 
       <ProgressCard progress={progress} companionId={user?.companion} />
 
-      <VoiceToggle companionId={user?.companion} />
+      <div className={styles.settings}>
+        <SettingsRow
+          icon={settingsOutline}
+          label="Configuración"
+          hint="Voz, compañero, contraseña e información"
+          onClick={() => navigate('/app/perfil/ajustes')}
+        />
+      </div>
 
       <dl className={styles.list}>
         {user?.age ? (

@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { IonIcon } from '@ionic/react';
 import { chevronBack, chevronForward } from 'ionicons/icons';
 import styles from './CompanionCarousel.module.scss';
@@ -10,6 +10,27 @@ import styles from './CompanionCarousel.module.scss';
 export default function CompanionCarousel({ companions, activeIndex, onChange }) {
   const trackRef = useRef(null);
   const active = companions[activeIndex];
+
+  // Al abrir, el carrusel arranca en el compañero que ya está elegido (si no, mostraría el primero).
+  // La pantalla puede tardar unos fotogramas en tener ancho (animación de entrada), por eso reintenta.
+  useEffect(() => {
+    let frame = 0;
+    let tries = 0;
+    const place = () => {
+      const track = trackRef.current;
+      if (!track) return;
+      if (track.clientWidth > 0) {
+        track.scrollTo({ left: activeIndex * track.clientWidth, behavior: 'instant' });
+        return;
+      }
+      tries += 1;
+      if (tries < 40) frame = requestAnimationFrame(place);
+    };
+    place();
+    return () => cancelAnimationFrame(frame);
+    // solo al montar
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleScroll = () => {
     const track = trackRef.current;

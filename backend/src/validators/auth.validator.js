@@ -34,3 +34,15 @@ export const refreshSchema = z.object({
 });
 
 export const forgotPasswordSchema = z.object({ email });
+
+export const changePasswordSchema = z
+  .object({
+    currentPassword: z
+      .string({ required_error: 'Escribe tu contraseña actual' })
+      .min(1, 'Escribe tu contraseña actual'),
+    newPassword: password,
+  })
+  .refine((data) => data.currentPassword !== data.newPassword, {
+    message: 'La nueva contraseña debe ser distinta a la actual',
+    path: ['newPassword'],
+  });

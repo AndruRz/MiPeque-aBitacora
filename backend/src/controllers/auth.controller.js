@@ -28,6 +28,11 @@ export const forgotPassword = asyncHandler(async (req, res) => {
   sendOk(res, { message: 'Si el correo está registrado, recibirás un enlace para restablecer tu contraseña' });
 });
 
+export const changePassword = asyncHandler(async (req, res) => {
+  const tokens = await authService.changePassword(req.user.uid, req.body);
+  sendOk(res, { message: 'Contraseña actualizada', tokens });
+});
+
 /** Restaura la sesión al abrir la app: devuelve el usuario del token actual. */
 export const me = asyncHandler(async (req, res) => {
   const user = await userService.getProfileOrFail(req.user.uid);

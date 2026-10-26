@@ -4,6 +4,7 @@ import * as controller from '../controllers/auth.controller.js';
 import { authenticate } from '../middlewares/auth.middleware.js';
 import { validate } from '../middlewares/validate.middleware.js';
 import {
+  changePasswordSchema,
   forgotPasswordSchema,
   loginSchema,
   refreshSchema,
@@ -30,6 +31,7 @@ router.post('/refresh', validate(refreshSchema), controller.refresh);
 router.post('/forgot-password', authLimiter, validate(forgotPasswordSchema), controller.forgotPassword);
 
 router.post('/logout', authenticate, controller.logout);
+router.post('/change-password', authLimiter, authenticate, validate(changePasswordSchema), controller.changePassword);
 router.get('/me', authenticate, controller.me);
 
 export default router;

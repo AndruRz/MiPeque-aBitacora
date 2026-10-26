@@ -72,6 +72,41 @@ export async function logout(uid) {
   await getAuth().revokeRefreshTokens(uid);
 }
 
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/**
+ * Cambia la contraseña de quien tiene la sesión abierta:
+ *  1. comprueba la contraseña actual, 2. guarda la nueva, 3. cierra la sesión en los demás dispositivos
+ *  y 4. devuelve tokens nuevos para que este dispositivo siga con la sesión abierta.
+ */
+export async function changePassword(uid, { currentPassword, newPassword }) {
+  const { email } = await getAuth().getUser(uid);
+
+  try {
+    await firebaseRest.signInWithPassword(email, currentPassword);
+  } catch (error) {
+    if (error.code === 'INVALID_CREDENTIALS') {
+      throw new AppError(400, 'WRONG_PASSWORD', 'La contraseña actual no es correcta');
+    }
+    throw error;
+  }
+
+  try {
+    await getAuth().updateUser(uid, { password: newPassword });
+  } catch (error) {
+    if (error.code === 'auth/invalid-password' || error.code === 'auth/weak-password') {
+      throw new AppError(400, 'WEAK_PASSWORD', 'La contraseña no cumple los requisitos');
+    }
+    throw error;
+  }
+
+  await getAuth().revokeRefreshTokens(uid);
+  // Firebase marca la revocación con precisión de segundos: los tokens nuevos deben nacer después
+  await sleep(1100);
+  const tokens = await firebaseRest.signInWithPassword(email, newPassword);
+  return sessionPayload(tokens, null).tokens;
+}
+
 /**
  * Responde igual exista o no el correo, para no revelar qué cuentas están registradas.
  */

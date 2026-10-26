@@ -1,0 +1,41 @@
+.top {
+  display: flex;
+  margin: 0 0 8px -8px;
+}
+
+.title {
+  margin: 0;
+  color: var(--color-charcoal);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.badge {
+  align-self: flex-start;
+  margin: 10px 0 24px;
+  padding: 6px 14px;
+  border: 2px solid var(--color-fresh-leaf);
+  border-radius: 999px;
+  background: var(--color-storybook-green);
+  color: var(--color-charcoal);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.groupTitle {
+  margin: 0 0 2px;
+  color: var(--color-pencil-gray);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}

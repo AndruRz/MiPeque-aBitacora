@@ -11,6 +11,10 @@ import MapPage from "../pages/Map/MapPage";
 import Species from "../pages/Species/Species";
 import SpeciesDetail from "../pages/SpeciesDetail/SpeciesDetail";
 import Profile from "../pages/Profile/Profile";
+import Settings from "../pages/Settings/Settings";
+import SettingsInfo from "../pages/SettingsInfo/SettingsInfo";
+import ChangeCompanion from "../pages/ChangeCompanion/ChangeCompanion";
+import ChangePassword from "../pages/ChangePassword/ChangePassword";
 import CompanionReactions from "../components/Companion/CompanionReactions";
 import VoicePrompt from "../components/Companion/VoicePrompt";
 import Menu from "../components/Shared/Menu";
@@ -116,6 +120,38 @@ export default function UserRoutes() {
             element={
               <ReadyOnly>
                 <Profile />
+              </ReadyOnly>
+            }
+          />
+          <Route
+            path="perfil/ajustes"
+            element={
+              <ReadyOnly>
+                <Settings />
+              </ReadyOnly>
+            }
+          />
+          <Route
+            path="perfil/ajustes/companero"
+            element={
+              <ReadyOnly>
+                <ChangeCompanion />
+              </ReadyOnly>
+            }
+          />
+          <Route
+            path="perfil/ajustes/contrasena"
+            element={
+              <ReadyOnly>
+                <ChangePassword />
+              </ReadyOnly>
+            }
+          />
+          <Route
+            path="perfil/ajustes/info/:topic"
+            element={
+              <ReadyOnly>
+                <SettingsInfo />
               </ReadyOnly>
             }
           />

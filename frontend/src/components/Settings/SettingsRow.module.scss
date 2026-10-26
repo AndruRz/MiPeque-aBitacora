@@ -1,0 +1,56 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-paper-white);
+  color: var(--color-charcoal);
+  text-align: left;
+  cursor: pointer;
+
+  &:active {
+    background: var(--color-surface);
+  }
+}
+
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--color-blue-tint);
+  color: var(--color-spark-blue);
+  font-size: 22px;
+}
+
+.labels {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.label {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.hint {
+  color: var(--color-pencil-gray);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.chevron {
+  flex-shrink: 0;
+  color: var(--color-faded-gray);
+  font-size: 20px;
+}
