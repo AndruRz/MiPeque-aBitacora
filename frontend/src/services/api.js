@@ -6,7 +6,11 @@
  */
 const BASE_URL = (import.meta.env.VITE_API_URL || 'http://localhost:4000/api').replace(/\/$/, '');
 const TIMEOUT_MS = 15000;
+const WAKE_TIMEOUT_MS = 60000;
 const RENEWABLE_CODES = ['TOKEN_EXPIRED', 'INVALID_TOKEN'];
+const RENEW_MARGIN_MS = 5 * 60 * 1000;
+const RETRY_STATUSES = [502, 503, 504];
+const RETRY_DELAYS_MS = [2000, 5000];
 
 export class ApiError extends Error {
   constructor(code, message, { status = 0, details } = {}) {
@@ -23,9 +27,21 @@ let onTokensChange = null;
 let onSessionExpired = null;
 let refreshing = null;
 
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+const withExpiry = (value) =>
+  value && !value.expiresAt && value.expiresIn ? { ...value, expiresAt: Date.now() + value.expiresIn * 1000 } : value;
+
+export const isTransient = (error) =>
+  !(error instanceof ApiError) || error.code === 'NETWORK' || error.status === 0 || error.status === 429 || error.status >= 500;
+
 export const setTokens = (value) => {
-  tokens = value;
+  tokens = withExpiry(value);
 };
+export const restoreTokens = (value) => {
+  tokens = value && !value.expiresAt ? { ...value, expiresAt: 0 } : value;
+};
+export const getTokens = () => tokens;
 export const setTokenListener = (fn) => {
   onTokensChange = fn;
 };
@@ -33,7 +49,7 @@ export const setSessionExpiredHandler = (fn) => {
   onSessionExpired = fn;
 };
 
-async function send(path, { method = 'GET', body, token, timeoutMs = TIMEOUT_MS } = {}) {
+async function attempt(path, { method = 'GET', body, token, timeoutMs = TIMEOUT_MS } = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   let response;
@@ -67,11 +83,29 @@ async function send(path, { method = 'GET', body, token, timeoutMs = TIMEOUT_MS 
   });
 }
 
+async function send(path, options = {}) {
+  for (let index = 0; ; index += 1) {
+    try {
+      return await attempt(path, options);
+    } catch (error) {
+      const again = options.retry === true && index < RETRY_DELAYS_MS.length && RETRY_STATUSES.includes(error?.status);
+      if (!again) throw error;
+      await sleep(RETRY_DELAYS_MS[index]);
+    }
+  }
+}
+
 function renewSession() {
-  refreshing ??= send('/auth/refresh', { method: 'POST', body: { refreshToken: tokens.refreshToken } })
+  if (!tokens?.refreshToken) return Promise.reject(new ApiError('NO_SESSION', 'No hay una sesión para renovar.', { status: 401 }));
+  refreshing ??= send('/auth/refresh', {
+    method: 'POST',
+    body: { refreshToken: tokens.refreshToken },
+    timeoutMs: WAKE_TIMEOUT_MS,
+    retry: true,
+  })
     .then((session) => {
-      tokens = session.tokens;
-      onTokensChange?.(session.tokens);
+      tokens = withExpiry(session.tokens);
+      onTokensChange?.(tokens);
       return session;
     })
     .finally(() => {
@@ -80,7 +114,30 @@ function renewSession() {
   return refreshing;
 }
 
+const expiresSoon = () => Boolean(tokens?.refreshToken) && (tokens.expiresAt ?? 0) - Date.now() < RENEW_MARGIN_MS;
+
+async function renewIfNeeded() {
+  if (!expiresSoon()) return;
+  try {
+    await renewSession();
+  } catch (error) {
+    if (isTransient(error)) return;
+    onSessionExpired?.();
+    throw error;
+  }
+}
+
+export async function keepSessionAlive() {
+  if (!expiresSoon()) return;
+  try {
+    await renewSession();
+  } catch (error) {
+    if (!isTransient(error)) onSessionExpired?.();
+  }
+}
+
 export async function request(path, { auth = true, ...options } = {}) {
+  if (auth) await renewIfNeeded();
   try {
     return await send(path, { ...options, token: auth ? tokens?.idToken : undefined });
   } catch (error) {
@@ -91,7 +148,7 @@ export async function request(path, { auth = true, ...options } = {}) {
       try {
         await renewSession();
       } catch (renewError) {
-        if (renewError.code === 'NETWORK') throw renewError; // sin internet no es motivo para cerrar sesión
+        if (isTransient(renewError)) throw renewError;
         onSessionExpired?.();
         throw error;
       }

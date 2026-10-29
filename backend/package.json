@@ -1,7 +1,7 @@
 {
-  "name": "biocali-backend",
+  "name": "mi-pequena-bitacora-backend",
   "version": "0.1.0",
-  "description": "Backend de BioCali: bitácora colaborativa de flora y fauna de Cali (Express + Firebase)",
+  "description": "Backend de Mi Pequeña Bitácora: bitácora colaborativa de flora y fauna (Express + Firebase)",
   "private": true,
   "type": "module",
   "main": "src/server.js",

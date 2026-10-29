@@ -1,5 +1,6 @@
 import { IonApp, setupIonicReact } from '@ionic/react';
 import { IonReactRouter } from '@ionic/react-router';
+import HardwareBack from './components/Shared/HardwareBack';
 import AuthProvider from './context/AuthProvider';
 import AppRoutes from './routes/AppRoutes';
 
@@ -11,6 +12,7 @@ export default function App() {
     <IonApp>
       <AuthProvider>
         <IonReactRouter>
+          <HardwareBack />
           <AppRoutes />
         </IonReactRouter>
       </AuthProvider>

@@ -1,3 +1,4 @@
+import { lazy } from "react";
 import { IonRouterOutlet, IonTabs } from "@ionic/react";
 import { Navigate, Route } from "react-router-dom";
 import Tutorial from "../pages/Tutorial/Tutorial";
@@ -5,22 +6,24 @@ import Companion from "../pages/Companion/Companion";
 import ProfileSetup from "../pages/ProfileSetup/ProfileSetup";
 import Home from "../pages/Home/Home";
 import Bitacora from "../pages/Bitacora/Bitacora";
-import NewSighting from "../pages/NewSighting/NewSighting";
-import SightingDetail from "../pages/SightingDetail/SightingDetail";
-import MapPage from "../pages/Map/MapPage";
 import Species from "../pages/Species/Species";
-import SpeciesDetail from "../pages/SpeciesDetail/SpeciesDetail";
 import Profile from "../pages/Profile/Profile";
-import Settings from "../pages/Settings/Settings";
-import SettingsInfo from "../pages/SettingsInfo/SettingsInfo";
-import ChangeCompanion from "../pages/ChangeCompanion/ChangeCompanion";
-import ChangePassword from "../pages/ChangePassword/ChangePassword";
 import CompanionReactions from "../components/Companion/CompanionReactions";
 import VoicePrompt from "../components/Companion/VoicePrompt";
+import LazyPage from "../components/Shared/LazyPage";
 import Menu from "../components/Shared/Menu";
 import { useAuth } from "../hooks/useAuth";
 import { useBackgroundSync } from "../hooks/useBackgroundSync";
 import { OnboardingOnly, ReadyOnly } from "./guards";
+
+const NewSighting = lazy(() => import("../pages/NewSighting/NewSighting"));
+const SightingDetail = lazy(() => import("../pages/SightingDetail/SightingDetail"));
+const MapPage = lazy(() => import("../pages/Map/MapPage"));
+const SpeciesDetail = lazy(() => import("../pages/SpeciesDetail/SpeciesDetail"));
+const Settings = lazy(() => import("../pages/Settings/Settings"));
+const SettingsInfo = lazy(() => import("../pages/SettingsInfo/SettingsInfo"));
+const ChangeCompanion = lazy(() => import("../pages/ChangeCompanion/ChangeCompanion"));
+const ChangePassword = lazy(() => import("../pages/ChangePassword/ChangePassword"));
 
 /**
  * Rutas con sesión iniciada (/app/...).
@@ -79,7 +82,7 @@ export default function UserRoutes() {
             path="bitacora/nuevo"
             element={
               <ReadyOnly>
-                <NewSighting />
+                <LazyPage><NewSighting /></LazyPage>
               </ReadyOnly>
             }
           />
@@ -87,7 +90,7 @@ export default function UserRoutes() {
             path="bitacora/:id"
             element={
               <ReadyOnly>
-                <SightingDetail />
+                <LazyPage><SightingDetail /></LazyPage>
               </ReadyOnly>
             }
           />
@@ -95,7 +98,7 @@ export default function UserRoutes() {
             path="mapa"
             element={
               <ReadyOnly>
-                <MapPage />
+                <LazyPage><MapPage /></LazyPage>
               </ReadyOnly>
             }
           />
@@ -111,7 +114,7 @@ export default function UserRoutes() {
             path="especies/:id"
             element={
               <ReadyOnly>
-                <SpeciesDetail />
+                <LazyPage><SpeciesDetail /></LazyPage>
               </ReadyOnly>
             }
           />
@@ -127,7 +130,7 @@ export default function UserRoutes() {
             path="perfil/ajustes"
             element={
               <ReadyOnly>
-                <Settings />
+                <LazyPage><Settings /></LazyPage>
               </ReadyOnly>
             }
           />
@@ -135,7 +138,7 @@ export default function UserRoutes() {
             path="perfil/ajustes/companero"
             element={
               <ReadyOnly>
-                <ChangeCompanion />
+                <LazyPage><ChangeCompanion /></LazyPage>
               </ReadyOnly>
             }
           />
@@ -143,7 +146,7 @@ export default function UserRoutes() {
             path="perfil/ajustes/contrasena"
             element={
               <ReadyOnly>
-                <ChangePassword />
+                <LazyPage><ChangePassword /></LazyPage>
               </ReadyOnly>
             }
           />
@@ -151,7 +154,7 @@ export default function UserRoutes() {
             path="perfil/ajustes/info/:topic"
             element={
               <ReadyOnly>
-                <SettingsInfo />
+                <LazyPage><SettingsInfo /></LazyPage>
               </ReadyOnly>
             }
           />

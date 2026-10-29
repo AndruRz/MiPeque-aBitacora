@@ -10,7 +10,7 @@ import userRoutes from './user.routes.js';
 const router = Router();
 
 router.get('/health', (_req, res) => {
-  res.json({ ok: true, data: { service: 'biocali-backend', time: new Date().toISOString() } });
+  res.json({ ok: true, data: { service: 'mi-pequena-bitacora-backend', time: new Date().toISOString() } });
 });
 
 router.use('/auth', authRoutes);

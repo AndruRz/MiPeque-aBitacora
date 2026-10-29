@@ -1,7 +1,7 @@
 import { personaFor } from '../personas/personas.js';
 
 const BASE = [
-  'Eres un asistente de identificación de flora y fauna para una bitácora ciudadana en Cali, Colombia.',
+  'Eres un asistente de identificación de flora y fauna para una bitácora ciudadana de observación de la naturaleza.',
   'Recibes una sola foto tomada por una persona.',
   'Propón hasta 5 especies candidatas, de la más a la menos probable, con su nombre científico binomial (género y especie).',
   'La confianza va de 0 a 1 y debe estar calibrada: usa valores bajos si la foto no permite distinguir la especie.',

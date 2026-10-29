@@ -7,6 +7,6 @@ assertEnv();
 const app = createApp();
 
 app.listen(env.port, () => {
-  console.log(`BioCali backend escuchando en http://localhost:${env.port}/api`);
+  console.log(`Mi Pequeña Bitácora backend escuchando en http://localhost:${env.port}/api`);
   logAiStartup();
 });

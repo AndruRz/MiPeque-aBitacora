@@ -1,7 +1,15 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AuthContext } from './authContext';
 import * as authService from '../services/authService';
-import { setSessionExpiredHandler, setTokenListener, setTokens } from '../services/api';
+import {
+  getTokens,
+  isTransient,
+  keepSessionAlive,
+  restoreTokens,
+  setSessionExpiredHandler,
+  setTokenListener,
+  setTokens,
+} from '../services/api';
 import * as storage from '../services/storage';
 import { STORAGE_KEYS } from '../helpers/constants';
 import { getEntryPath } from '../helpers/general';
@@ -19,6 +27,7 @@ export default function AuthProvider({ children }) {
   const clearSession = useCallback(async () => {
     setTokens(null);
     await storage.removeItem(STORAGE_KEYS.tokens);
+    await storage.removeItem(STORAGE_KEYS.profile);
     setUser(null);
     setTutorialDone(false);
     setStatus('guest');
@@ -45,24 +54,40 @@ export default function AuthProvider({ children }) {
     });
 
     (async () => {
-      const [seen, saved] = await Promise.all([
+      const [seen, saved, cached] = await Promise.all([
         storage.getItem(STORAGE_KEYS.introSeen),
         storage.getItem(STORAGE_KEYS.tokens),
+        storage.getItem(STORAGE_KEYS.profile),
       ]);
       if (cancelled) return;
       setIntroSeen(seen === true);
-      if (!saved?.idToken) {
+      if (!saved?.refreshToken) {
         setStatus('guest');
         return;
       }
-      setTokens(saved);
+      restoreTokens(saved);
+
+      if (cached?.uid) {
+        await hydrate(cached);
+        authService
+          .fetchMe()
+          .then((profile) => {
+            if (!cancelled) setUser(profile);
+          })
+          .catch(async (error) => {
+            if (cancelled || isTransient(error)) return;
+            await clearSession();
+          });
+        return;
+      }
+
       try {
         const profile = await authService.fetchMe();
         if (!cancelled) await hydrate(profile);
       } catch (error) {
         if (cancelled) return;
-        if (error.code === 'NETWORK') {
-          setTokens(null); // sin internet: pide login, pero no borra la sesión guardada
+        if (isTransient(error)) {
+          setTokens(null);
           setStatus('guest');
         } else {
           await clearSession();
@@ -81,7 +106,8 @@ export default function AuthProvider({ children }) {
   const startSession = useCallback(
     async (session) => {
       setTokens(session.tokens);
-      await storage.setItem(STORAGE_KEYS.tokens, session.tokens);
+      await storage.setItem(STORAGE_KEYS.tokens, getTokens());
+      await storage.setItem(STORAGE_KEYS.profile, session.user);
       return hydrate(session.user);
     },
     [hydrate]
@@ -104,6 +130,29 @@ export default function AuthProvider({ children }) {
     setTutorialDone(true);
     if (user) storage.setItem(STORAGE_KEYS.tutorialDone(user.uid), true);
   }, [user]);
+
+  useEffect(() => {
+    if (status === 'authenticated' && user) storage.setItem(STORAGE_KEYS.profile, user);
+  }, [status, user]);
+
+  useEffect(() => {
+    if (status !== 'authenticated') return undefined;
+    const run = () => {
+      keepSessionAlive();
+    };
+    const onVisible = () => {
+      if (!document.hidden) run();
+    };
+    const timer = setInterval(run, 5 * 60 * 1000);
+    window.addEventListener('online', run);
+    document.addEventListener('visibilitychange', onVisible);
+    run();
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener('online', run);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, [status]);
 
   const value = useMemo(
     () => ({

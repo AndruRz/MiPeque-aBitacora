@@ -1,5 +1,5 @@
 import { STORAGE_KEYS } from '../helpers/constants';
-import { request, setTokens } from './api';
+import { getTokens, request, setTokens } from './api';
 import { setItem } from './storage';
 
 export const register = ({ displayName, email, password }) =>
@@ -8,7 +8,7 @@ export const register = ({ displayName, email, password }) =>
 export const login = ({ email, password }) =>
   request('/auth/login', { method: 'POST', body: { email, password }, auth: false });
 
-export const fetchMe = async () => (await request('/auth/me')).user;
+export const fetchMe = async () => (await request('/auth/me', { timeoutMs: 60000, retry: true })).user;
 
 export const logout = () => request('/auth/logout', { method: 'POST' });
 
@@ -22,7 +22,7 @@ export async function changePassword({ currentPassword, newPassword }) {
     body: { currentPassword, newPassword },
   });
   setTokens(tokens);
-  await setItem(STORAGE_KEYS.tokens, tokens);
+  await setItem(STORAGE_KEYS.tokens, getTokens());
 }
 
 export const updateProfile = async (changes) =>

@@ -4,6 +4,7 @@ export const MASCOT_NAME = 'Lin';
 
 export const STORAGE_KEYS = {
   tokens: 'bitacora.tokens',
+  profile: 'bitacora.profile',
   introSeen: 'bitacora.introSeen',
   tutorialDone: (uid) => `bitacora.tutorialDone.${uid}`,
 };

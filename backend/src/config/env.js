@@ -36,7 +36,7 @@ export const env = {
     photoMaxWidth: Number(get('AI_PHOTO_MAX_WIDTH', '1024')),
   },
   species: {
-    userAgent: get('SPECIES_USER_AGENT', 'BioCali/0.1 (proyecto academico, Universidad Autonoma de Occidente)'),
+    userAgent: get('SPECIES_USER_AGENT', 'MiPequenaBitacora/0.1 (proyecto academico, Universidad Autonoma de Occidente)'),
     inatPlaceId: Number(get('INAT_PLACE_ID', '7196')),
     inatLocale: get('INAT_LOCALE', 'es'),
     xenoCantoKey: get('XENO_CANTO_API_KEY'),
