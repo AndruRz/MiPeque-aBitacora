@@ -1,10 +1,17 @@
 import { z } from 'zod';
 import { SPECIES_GROUP_KEYS } from '../utils/speciesGroups.js';
 
-export const listSpeciesQuerySchema = z.object({
-  group: z.enum(SPECIES_GROUP_KEYS, { errorMap: () => ({ message: 'Grupo no válido' }) }).optional(),
-  page: z.coerce.number().int().min(1).max(50).default(1),
-});
+export const listSpeciesQuerySchema = z
+  .object({
+    group: z.enum(SPECIES_GROUP_KEYS, { errorMap: () => ({ message: 'Grupo no válido' }) }).optional(),
+    page: z.coerce.number().int().min(1).max(50).default(1),
+    lat: z.coerce.number().min(-90, 'Latitud no válida').max(90, 'Latitud no válida').optional(),
+    lng: z.coerce.number().min(-180, 'Longitud no válida').max(180, 'Longitud no válida').optional(),
+  })
+  .refine((query) => (query.lat === undefined) === (query.lng === undefined), {
+    message: 'Envía la latitud y la longitud juntas',
+    path: ['lat'],
+  });
 
 export const searchSpeciesQuerySchema = z.object({
   q: z.string().trim().min(2, 'Escribe al menos 2 letras').max(60, 'Máximo 60 caracteres'),

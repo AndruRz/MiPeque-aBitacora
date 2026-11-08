@@ -2,7 +2,7 @@
 
 Aplicación móvil para observar, registrar y estudiar la flora y la fauna que te rodea. Cada persona guarda sus avistamientos con fotos y ubicación, aprende de las especies con fichas completas, y abre debates con la comunidad en los foros de cada observación y de cada especie.
 
-Está pensada para cualquier lugar del mundo. La zona inicial de datos y del mapa está configurada para Colombia (Cali), y cambiarla es cuestión de dos valores de configuración (ver [Zona geográfica](#zona-geográfica)).
+Está pensada para cualquier lugar del mundo: el mapa, las especies sugeridas y los descubrimientos se calculan a partir de la ubicación de cada persona, ya esté en Cali, Bogotá, París o Madrid (ver [Zona geográfica](#zona-geográfica)).
 
 > Proyecto final del curso **Desarrollo de Software para Plataformas Móviles** · Universidad Autónoma de Occidente (UAO).
 
@@ -66,7 +66,7 @@ Está pensada para cualquier lugar del mundo. La zona inicial de datos y del map
 - La persona siempre decide: puede aceptar una sugerencia, elegir otra especie o dejarlo sin identificar.
 
 ### Especies
-- Lista inicial por grupos (aves, plantas, insectos, mamíferos, reptiles y anfibios, peces, hongos) con paginación.
+- Lista inicial por grupos (aves, plantas, insectos, mamíferos, reptiles y anfibios, peces, hongos) con paginación, formada con las especies observadas cerca de la ubicación de la persona.
 - Buscador con resultados mientras se escribe.
 - Ficha de cada especie: descripción, datos rápidos, clasificación taxonómica, estado de conservación, mapa de distribución, galería de fotos, videos, audios y fuentes consultadas.
 - Foro propio de cada especie.
@@ -77,7 +77,7 @@ Está pensada para cualquier lugar del mundo. La zona inicial de datos y del map
 - Perfil público de quien publica (nombre, compañero, biografía, intereses y cantidad de avistamientos públicos), sin correo ni datos privados.
 
 ### Mapa
-- Mapa con tus avistamientos y los de la comunidad, con filtros y una ventana con la foto de cada punto.
+- Mapa que se abre centrado donde está la persona, con sus avistamientos y los de la comunidad cercana, filtros y una ventana con la foto de cada punto.
 - La ubicación exacta de **especies amenazadas** se difumina para todos menos para su dueño.
 
 ### Progreso y juego
@@ -121,7 +121,7 @@ flowchart LR
 | App nativa | Capacitor 8 (Android) | Cámara, GPS, voz y almacenamiento nativo |
 | Mapas | Leaflet y react-leaflet con OpenStreetMap | Mapa de avistamientos y distribución de especies |
 | Estilos | SCSS Modules y tipografía Nunito empaquetada | Un archivo de estilos por componente |
-| Memoria local | IndexedDB y `@capacitor/preferences` | Bitácora sin conexión y sesión |
+| Memoria local | IndexedDB y `@capacitor/preferences` | Bitácora sin conexión, sesión y perfil |
 | Backend | Node.js 18+, Express 4 | API REST |
 | Validación | Zod | Todas las entradas del backend |
 | Seguridad | Helmet, CORS, express-rate-limit | Cabeceras, orígenes y límites de uso |
@@ -174,8 +174,8 @@ La app se conecta al backend con la variable `VITE_API_URL` (por ejemplo `https:
 | Carpeta | Contenido |
 |---|---|
 | `helpers/` | Funciones y constantes generales: formatos, validaciones, geografía, misiones, insignias, textos de la IA |
-| `context/` | `AuthProvider` y `authContext`: estado de sesión de toda la app |
-| `hooks/` | Custom hooks: `useAuth`, `useForum`, `useResource`, `useOnline`, `useBackgroundSync`, `useMySightings`, `useCommunitySightings`, `useSpeciesBrowser`, `useAiSuggestion`, `useMyZone`, `useProgress`, `useVoice` y otros |
+| `context/` | `AuthProvider` (sesión de toda la app) y `ZoneProvider` (zona de la persona) con sus contextos |
+| `hooks/` | Custom hooks: `useAuth`, `useForum`, `useResource`, `useOnline`, `useBackgroundSync`, `useMySightings`, `useCommunitySightings`, `useSpeciesBrowser`, `useAiSuggestion`, `useZone`, `useProgress`, `useVoice` y otros |
 | `routes/` | `AppRoutes` (públicas), `UserRoutes` (con sesión), `AdminRoutes` (solo administradores) y `guards` |
 | `services/` | Cliente HTTP, autenticación, avistamientos, sincronización, almacenamiento local, captura de cámara y GPS, voz |
 | `pages/` | Una carpeta por pantalla con su `.jsx` y su `.module.scss`: Splash, Index, Login, Register, Tutorial, Companion, ProfileSetup, Home, Bitacora, NewSighting, SightingDetail, Map, Species, SpeciesDetail, Profile, Settings y Admin |
@@ -206,10 +206,14 @@ La app se conecta al backend con la variable `VITE_API_URL` (por ejemplo `https:
 ### Sesión y roles
 1. La app envía el registro o el inicio de sesión al backend. El backend crea el usuario en Firebase Auth, le asigna su rol como *custom claim* y crea su perfil en Firestore.
 2. La respuesta trae un `idToken` y un `refreshToken`. La app los guarda en el almacenamiento nativo del celular y envía el `idToken` en cada petición.
-3. El cliente HTTP renueva el token una sola vez aunque fallen varias peticiones a la vez, y reintenta lo que falló. Si la sesión ya no se puede renovar, cierra sesión.
-4. Al abrir la app se restaura la sesión guardada. Si no hay internet, no se borra la sesión: simplemente se pide iniciar sesión.
-5. El backend verifica cada token con revocación activada: cerrar sesión o bloquear una cuenta invalida el acceso de inmediato.
-6. Las rutas del frontend están protegidas por guardas: públicas, con sesión, solo durante la configuración inicial, solo con el perfil terminado y solo para administradores. El backend repite la verificación del rol, así que la protección real no depende del frontend.
+3. La sesión es **permanente**: los tokens y el perfil se guardan en el almacenamiento nativo del celular y solo se borran si la persona cierra sesión o el servidor confirma que la sesión ya no es válida (token revocado, cuenta bloqueada o contraseña cambiada en otro dispositivo).
+4. El cliente HTTP **renueva el token antes de que venza** (cuando faltan menos de 5 minutos, al volver a primer plano y cuando regresa internet) y, si aun así una petición falla por token vencido, lo renueva una sola vez aunque fallen varias a la vez y la reintenta.
+5. Al abrir la app se restaura la sesión desde el perfil guardado, así que se entra directo aunque no haya internet o el servidor gratuito esté dormido. El perfil se actualiza en segundo plano. Los errores temporales (sin red, tiempo agotado, errores 5xx o 429) nunca cierran la sesión, y las peticiones de inicio esperan hasta 60 segundos y se reintentan para dar tiempo a que Render despierte.
+6. El backend verifica cada token con revocación activada: cerrar sesión o bloquear una cuenta invalida el acceso de inmediato.
+7. Las rutas del frontend están protegidas por guardas: públicas, con sesión, solo durante la configuración inicial, solo con el perfil terminado y solo para administradores. El backend repite la verificación del rol, así que la protección real no depende del frontend.
+
+### Navegación y botón atrás de Android
+`@capacitor/app` entrega el botón atrás del celular a Ionic mediante `useHardwareBack`. La lógica vive en `helpers/navigation.js`: en una pantalla interior retrocede por el historial y, si no lo hay (por ejemplo, se llegó con un reemplazo de ruta), sube a su sección padre (detalle de avistamiento a Bitácora, ajustes a Perfil). Desde otra pestaña principal vuelve a Inicio, en los pasos de configuración retrocede un paso, y solo desde Inicio cierra la app.
 
 ### Un avistamiento: de la cámara a la nube
 1. La persona toma la foto con la cámara o elige una de la galería. La foto se redibuja en un lienzo para reducirla y, de paso, **se borra el EXIF**, que puede traer la ubicación escondida. La ubicación del avistamiento es solo la que la persona elija.
@@ -240,6 +244,13 @@ El celular sube directo a Cloudinary, pero con una **firma generada por el backe
 4. Protecciones: límite por persona (por minuto y por día), freno automático cuando Gemini responde que se agotó la cuota, tope diario propio, caché de resultados repetidos y una instrucción para ignorar cualquier texto escrito dentro de la foto.
 5. La clave de Gemini vive solo en el servidor.
 
+### Zona geográfica y datos locales
+`ZoneProvider` calcula una sola vez la zona de la persona y la comparten el mapa, el inicio, las especies y el selector de ubicación. La toma del GPS; si todavía no hay señal o no concedió el permiso, usa la última zona guardada en el celular y, en su defecto, el lugar de su avistamiento más reciente. Mientras no se conoce ninguna, la app no espera más de 4 segundos.
+- **Mapa:** se abre en la zona de la persona y solo ajusta la vista a los puntos que estén a menos de 100 km, de modo que un avistamiento lejano nunca la aleja de donde está.
+- **Descubrimientos y comunidad en el mapa:** el backend filtra los avistamientos públicos por distancia (`lat`, `lng`, `radiusKm`).
+- **Lista de especies:** el backend pide a iNaturalist las especies observadas en un radio de 100 km alrededor de la persona. La zona se redondea a una cuadrícula de 0,5 grados, así que quienes están cerca comparten la misma caché. Si la zona tiene pocas observaciones, amplía el radio.
+- **Sin ubicación conocida:** se usa el lugar por defecto del proyecto (Colombia) tanto en el mapa como en la lista de especies.
+
 ### Privacidad
 - Los avistamientos privados responden como inexistentes (404) a cualquier otra persona, para no revelar que existen.
 - El perfil público no incluye correo, edad, rol ni estado de la cuenta, y solo cuenta los avistamientos públicos.
@@ -257,11 +268,11 @@ La misión del día no se guarda: se deduce de lo que la persona hizo hoy (un lu
 |---|---|---|
 | **React**: componentes, props, estado | Aplicado | Cada pantalla y cada pieza de interfaz es un componente con su carpeta; estado con `useState` y listas con `map` y llaves |
 | **React**: `useEffect` | Aplicado | Carga de datos, refresco periódico del foro con limpieza del temporizador, escucha de eventos de red y de visibilidad |
-| **Custom Hooks** | Aplicado | Más de 20 hooks que sacan la lógica de los componentes (`useForum`, `useResource`, `useBackgroundSync`, `useOnline`, `useMyZone`…) |
+| **Custom Hooks** | Aplicado | Más de 20 hooks que sacan la lógica de los componentes (`useForum`, `useResource`, `useBackgroundSync`, `useOnline`, `useZone`…) |
 | **Context API** | Aplicado | `AuthProvider` envuelve la app y expone sesión, usuario, rol y acciones de login, registro y cierre |
 | **Ionic** | Aplicado | `IonApp`, `IonTabs`, `IonTabBar` y `IonRouterOutlet`; menú inferior de navegación propio |
 | **Routing** | Aplicado | `IonReactRouter`, rutas anidadas por rol, rutas dinámicas (`/app/bitacora/:id`, `/app/especies/:id`) y guardas de acceso |
-| **Almacenamiento (localStorage)** | Aplicado | `@capacitor/preferences` guarda la sesión, la introducción vista y el progreso; en el navegador cae en `localStorage` |
+| **Almacenamiento (localStorage)** | Aplicado | `@capacitor/preferences` guarda la sesión, el perfil, la introducción vista y el progreso; en el navegador cae en `localStorage` |
 | **Memoria y bases de datos locales** | Aplicado con variante | La bitácora completa y sus fotos viven en **IndexedDB**, usada directamente en lugar de Dexie, con transacciones y suscripción a cambios |
 | **Firebase Authentication** | Aplicado | Registro, inicio de sesión, cambio de contraseña, roles y revocación de sesiones, a través del backend |
 | **Firebase Firestore** | Aplicado | Usuarios, avistamientos, caché de especies y control de uso de la IA |
@@ -273,7 +284,7 @@ La misión del día no se guarda: se deduce de lo que la persona hizo hoy (un lu
 | **Detección de red** | Aplicado con variante | Hook `useOnline` con los eventos del navegador en lugar de `@capacitor/network` |
 | **Mapas** | Aplicado | Leaflet y react-leaflet con OpenStreetMap, marcadores, ventanas emergentes y ajuste automático a los puntos |
 | **Consumo de APIs** | Aplicado | Cliente HTTP propio con `fetch`, tiempo de espera, renovación de token y errores tipificados, más servicios por módulo |
-| **Capacitor y Android** | Aplicado | Configuración de Capacitor y plataforma Android |
+| **Capacitor y Android** | Aplicado | Configuración de Capacitor, plataforma Android y manejo del botón atrás con `@capacitor/app` |
 | **Despliegue** | Aplicado con variante | Backend en Render en lugar de Netlify, porque la app necesita un servidor |
 | **PWA** | No aplicado | Se optó por una app nativa con Capacitor |
 | **Supabase** | No aplicado | Se usó Firebase como base de datos y autenticación |
@@ -321,7 +332,7 @@ Todas las rutas cuelgan de `/api`, devuelven `{ ok: true, data }` o `{ ok: false
 | GET | `/users/me` | Perfil propio |
 | PATCH | `/users/me` | Actualiza el perfil |
 | GET | `/users/:uid/public` | Perfil público de otra persona |
-| GET | `/species` | Lista de especies por grupo y página |
+| GET | `/species` | Lista de especies por grupo y página; con `lat` y `lng` devuelve las de la zona de la persona |
 | GET | `/species/search?q=` | Búsqueda de especies |
 | GET | `/species/:id` | Ficha de una especie |
 | GET | `/species/:id/media` | Fotos y videos |
@@ -329,7 +340,7 @@ Todas las rutas cuelgan de `/api`, devuelven `{ ok: true, data }` o `{ ok: false
 | GET, POST | `/species/:id/comments` | Foro de la especie |
 | DELETE | `/species/:id/comments/:commentId` | Borra un comentario |
 | GET | `/sightings/mine` | Mis avistamientos |
-| GET | `/sightings/public` | Avistamientos de la comunidad |
+| GET | `/sightings/public` | Avistamientos de la comunidad; con `lat`, `lng` y `radiusKm` solo los cercanos |
 | GET | `/sightings/:id` | Un avistamiento |
 | PUT | `/sightings/:id` | Crea o actualiza (idempotente) |
 | DELETE | `/sightings/:id` | Borra un avistamiento |
@@ -378,7 +389,7 @@ Todas las rutas cuelgan de `/api`, devuelven `{ ok: true, data }` o `{ ok: false
 |---|---|
 | IndexedDB `sightings` | Un registro por avistamiento con su estado de sincronización |
 | IndexedDB `photos` | Archivos de las fotos (completa y miniatura) |
-| Preferences | Tokens de sesión, introducción vista, tutorial terminado y progreso por persona |
+| Preferences | Tokens de sesión, perfil, introducción vista, tutorial terminado y progreso por persona |
 
 ---
 
@@ -415,12 +426,13 @@ npx cap open android
 ```
 
 ### Zona geográfica
-Para cambiar el lugar por defecto:
+La app se adapta a la ubicación de cada persona. Estos valores solo se usan cuando no se conoce su ubicación:
 
 | Qué | Dónde |
 |---|---|
-| Lista inicial de especies | `INAT_PLACE_ID` en el `.env` del backend (el valor actual corresponde a Colombia) |
-| Centro y zoom del mapa | `DEFAULT_MAP_CENTER` y `DEFAULT_MAP_ZOOM` en `helpers/sightings.js` |
+| Lugar por defecto de la lista de especies | `INAT_PLACE_ID` en el `.env` del backend (el valor actual corresponde a Colombia) |
+| Radio de especies alrededor de la persona | `SPECIES_NEAR_RADIUS_KM` en el `.env` del backend (por defecto 100) |
+| Centro y zoom del mapa por defecto | `DEFAULT_MAP_CENTER` y `DEFAULT_MAP_ZOOM` en `helpers/sightings.js` |
 | Proveedor de mapa | `VITE_MAP_TILES_URL` en el `.env` del frontend |
 
 ---
@@ -431,7 +443,7 @@ Para cambiar el lugar por defecto:
 cd backend
 npm test
 ```
-Son 41 pruebas automáticas que cubren el cliente de Gemini, el procesamiento de imágenes, la resolución de especies y los estados de la identificación con IA.
+Son 47 pruebas automáticas que cubren el cliente de Gemini, el procesamiento de imágenes, la resolución de especies, los estados de la identificación con IA y los cálculos de distancia y zona.
 
 ---
 
@@ -441,7 +453,7 @@ Son 41 pruebas automáticas que cubren el cliente de Gemini, el procesamiento de
 - **Recuperar contraseña**: el backend ya tiene el endpoint; falta la pantalla en la app.
 - **Tiempo real directo**: conectar los foros con el SDK web de Firebase (`onValue`) para que los comentarios aparezcan al instante, en lugar de cada 15 segundos.
 - **Fichas sin conexión**: guardar fichas de especies en el celular para consultarlas sin internet.
-- **Otras zonas**: ofrecer la zona como ajuste de la persona en lugar de una configuración del proyecto.
+- **Zona manual**: permitir elegir una ciudad a mano para explorar otra región sin estar allí.
 - **Rendimiento**: dividir el paquete de la app en partes más pequeñas.
 - **Más pruebas**: ampliar las pruebas automáticas a autenticación, avistamientos y foros.
 

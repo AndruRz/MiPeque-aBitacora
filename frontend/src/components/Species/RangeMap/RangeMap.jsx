@@ -1,5 +1,6 @@
 import { MapContainer, TileLayer } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
+import { useZone } from '../../../hooks/useZone';
 import MapResizer from '../MapResizer/MapResizer';
 import styles from './RangeMap.module.scss';
 
@@ -12,10 +13,13 @@ const RANGE_COLOR = '%2358cc02';
 const POINTS_COLOR = '%231cb0f6';
 
 export default function RangeMap({ map }) {
+  const { zone } = useZone();
+  const center = zone ? [zone.lat, zone.lng] : CENTER;
+
   return (
     <figure className={styles.figure}>
       <MapContainer
-        center={CENTER}
+        center={center}
         zoom={4}
         minZoom={2}
         scrollWheelZoom={false}

@@ -41,6 +41,7 @@ export const env = {
     inatLocale: get('INAT_LOCALE', 'es'),
     xenoCantoKey: get('XENO_CANTO_API_KEY'),
     cacheDays: Number(get('SPECIES_CACHE_DAYS', '14')),
+    nearRadiusKm: Number(get('SPECIES_NEAR_RADIUS_KM', '100')),
   },
 };
 

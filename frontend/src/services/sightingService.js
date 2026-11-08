@@ -1,3 +1,4 @@
+import { parseKey } from '../helpers/geo';
 import { ApiError, request } from './api';
 
 /**
@@ -50,11 +51,23 @@ export async function fetchMySightings() {
   return items.map(normalizeRemote);
 }
 
-export async function fetchPublicSightings({ before, limit = 20 } = {}) {
+export async function fetchPublicSightings({ before, limit = 20, near } = {}) {
   const params = new URLSearchParams({ limit: String(limit) });
   if (before) params.set('before', before);
+  if (near) {
+    params.set('lat', String(near.lat));
+    params.set('lng', String(near.lng));
+    if (near.radiusKm) params.set('radiusKm', String(near.radiusKm));
+  }
   const data = await request(`/sightings/public?${params}`);
   return { ...data, items: data.items.map(normalizeRemote) };
+}
+
+export function fetchPublicNear(zoneKey, { limit, radiusKm }) {
+  if (zoneKey === 'wait') return new Promise(() => {});
+  const point = parseKey(zoneKey);
+  const near = point ? { ...point, radiusKm } : undefined;
+  return fetchPublicSightings({ limit, near }).then((data) => data.items);
 }
 
 export async function fetchSighting(id) {

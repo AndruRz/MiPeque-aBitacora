@@ -56,10 +56,18 @@ export const upsertSightingSchema = z.object({
     .refine((value) => new Date(value).getTime() <= Date.now() + ONE_DAY_MS, 'La fecha no puede estar en el futuro'),
 });
 
-export const listPublicQuerySchema = z.object({
-  before: uuid.optional(),
-  limit: z.coerce.number().int().min(1).max(100).default(20),
-});
+export const listPublicQuerySchema = z
+  .object({
+    before: uuid.optional(),
+    limit: z.coerce.number().int().min(1).max(100).default(20),
+    lat: z.coerce.number().min(-90, 'Latitud no válida').max(90, 'Latitud no válida').optional(),
+    lng: z.coerce.number().min(-180, 'Longitud no válida').max(180, 'Longitud no válida').optional(),
+    radiusKm: z.coerce.number().min(1).max(500).optional(),
+  })
+  .refine((query) => (query.lat === undefined) === (query.lng === undefined), {
+    message: 'Envía la latitud y la longitud juntas',
+    path: ['lat'],
+  });
 
 export const signUploadSchema = z.object({ photoId: uuid });
 

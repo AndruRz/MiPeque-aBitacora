@@ -8,17 +8,16 @@ import Button from '../../components/Shared/Button';
 import Screen from '../../components/Shared/Screen';
 import { firstName } from '../../helpers/general';
 import { useAuth } from '../../hooks/useAuth';
-import { useMySightings } from '../../hooks/useMySightings';
-import { useMyZone } from '../../hooks/useMyZone';
 import { useProgress } from '../../hooks/useProgress';
 import { useResource } from '../../hooks/useResource';
-import { fetchPublicSightings } from '../../services/sightingService';
+import { useZone } from '../../hooks/useZone';
+import { fetchPublicNear } from '../../services/sightingService';
 import styles from './Home.module.scss';
 
 const RECENT_PUBLIC = 100;
+const NEARBY_KM = 50;
 
-// Función estable para useResource: los últimos avistamientos públicos
-const loadRecent = () => fetchPublicSightings({ limit: RECENT_PUBLIC }).then((data) => data.items);
+const loadRecent = (zoneKey) => fetchPublicNear(zoneKey, { limit: RECENT_PUBLIC, radiusKm: NEARBY_KM });
 
 function Section({ title, children }) {
   return (
@@ -32,13 +31,9 @@ function Section({ title, children }) {
 export default function Home() {
   const navigate = useNavigate();
   const { user } = useAuth();
-  const mine = useMySightings(user.uid);
   const progress = useProgress(user);
-  const recent = useResource(loadRecent, user.uid);
-
-  // el avistamiento más reciente con ubicación sirve de respaldo si no hay GPS
-  const lastKnown = mine.items.find((item) => item.location)?.location ?? null;
-  const { zone, resolving } = useMyZone(lastKnown);
+  const { zone, key: zoneKey, resolving } = useZone();
+  const recent = useResource(loadRecent, zoneKey);
 
   return (
     <Screen tabbed>

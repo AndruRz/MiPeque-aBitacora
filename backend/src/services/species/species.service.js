@@ -1,4 +1,6 @@
+import { env } from '../../config/env.js';
 import { notFound } from '../../utils/AppError.js';
+import { hasPoint, snapPoint } from '../../utils/geo.js';
 import { describeConservation } from '../../utils/conservation.js';
 import { SPECIES_GROUPS } from '../../utils/speciesGroups.js';
 import * as commons from './commons.client.js';
@@ -52,15 +54,24 @@ export async function getSpeciesBrief(id) {
   return { summary: mapTaxonSummary(taxon), conservation: describeConservation(taxon.conservation_status) };
 }
 
-export async function listSpecies({ group, page }) {
-  const iconicTaxa = group ? SPECIES_GROUPS[group] : undefined;
+const WIDER_SEARCH_FACTOR = 4;
+const MAX_RADIUS_KM = 500;
 
-  return cached(`list:${group ?? 'todos'}:${page}`, { ttlDays: 1 }, async () => {
-    const { results, total } = await inaturalist.getSpeciesCounts({
-      iconicTaxa,
-      page,
-      perPage: LIST_PAGE_SIZE,
-    });
+async function countsNear({ iconicTaxa, page, near }) {
+  const first = await inaturalist.getSpeciesCounts({ iconicTaxa, page, perPage: LIST_PAGE_SIZE, near });
+  if (!near || page !== 1 || first.results.length > 0) return first;
+
+  const wider = { ...near, radiusKm: Math.min(MAX_RADIUS_KM, near.radiusKm * WIDER_SEARCH_FACTOR) };
+  return inaturalist.getSpeciesCounts({ iconicTaxa, page, perPage: LIST_PAGE_SIZE, near: wider });
+}
+
+export async function listSpecies({ group, page, lat, lng }) {
+  const iconicTaxa = group ? SPECIES_GROUPS[group] : undefined;
+  const near = hasPoint({ lat, lng }) ? { ...snapPoint({ lat, lng }), radiusKm: env.species.nearRadiusKm } : null;
+  const zone = near ? `${near.lat},${near.lng}` : 'default';
+
+  return cached(`list:${group ?? 'todos'}:${page}:${zone}`, { ttlDays: 1 }, async () => {
+    const { results, total } = await countsNear({ iconicTaxa, page, near });
 
     return {
       items: results.filter(({ taxon }) => taxon?.rank === 'species').map(({ taxon }) => mapTaxonSummary(taxon)),

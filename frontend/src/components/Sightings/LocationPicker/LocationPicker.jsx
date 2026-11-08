@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import 'leaflet/dist/leaflet.css';
 import { Circle, MapContainer, Marker, TileLayer, useMap, useMapEvents } from 'react-leaflet';
 import { DEFAULT_MAP_CENTER, DEFAULT_MAP_ZOOM, MAP_ATTRIBUTION, MAP_TILES_URL } from '../../../helpers/sightings';
+import { useZone } from '../../../hooks/useZone';
 import MapResizer from '../../Species/MapResizer/MapResizer';
 import { PIN_MINE } from '../pins';
 import styles from './LocationPicker.module.scss';
@@ -40,8 +41,10 @@ function FocusOn({ lat, lng, token }) {
  *  value: { lat, lng, accuracy } o null · onChange(nuevaUbicacion) · focusToken: sube para recentrar
  */
 export default function LocationPicker({ value, onChange, readOnly = false, approximate = false, focusToken = 0, height = 240 }) {
-  const center = value ? [value.lat, value.lng] : DEFAULT_MAP_CENTER;
-  const zoom = value ? (approximate ? 9 : 16) : DEFAULT_MAP_ZOOM;
+  const { zone } = useZone();
+  const fallback = zone ? [zone.lat, zone.lng] : DEFAULT_MAP_CENTER;
+  const center = value ? [value.lat, value.lng] : fallback;
+  const zoom = value ? (approximate ? 9 : 16) : zone ? 12 : DEFAULT_MAP_ZOOM;
   const showAccuracy = !readOnly && value?.source === 'gps' && value.accuracy > 5 && value.accuracy < MAX_ACCURACY_CIRCLE_M;
 
   return (

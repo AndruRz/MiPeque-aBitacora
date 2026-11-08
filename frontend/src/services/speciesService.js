@@ -1,8 +1,12 @@
 import { request } from './api';
 
-export function listSpecies({ group, page = 1 }) {
+export function listSpecies({ group, page = 1, near }) {
   const params = new URLSearchParams({ page: String(page) });
   if (group && group !== 'todos') params.set('group', group);
+  if (near) {
+    params.set('lat', String(near.lat));
+    params.set('lng', String(near.lng));
+  }
   return request(`/species?${params}`);
 }
 

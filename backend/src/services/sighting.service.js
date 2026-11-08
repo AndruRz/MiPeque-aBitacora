@@ -7,6 +7,7 @@ import {
   isProtectedCode,
   obscureLocation,
 } from '../utils/sightings.js';
+import { distanceKm, hasPoint } from '../utils/geo.js';
 import * as forum from './forum.service.js';
 import { getSpeciesBrief } from './species/species.service.js';
 import * as uploads from './upload.service.js';
@@ -22,6 +23,8 @@ import * as userService from './user.service.js';
  *  - los de una persona se piden por ownerUid y se ordenan en memoria (son pocos).
  */
 const MAX_MINE = 200;
+const MAX_NEAR_SCAN = 300;
+const DEFAULT_NEAR_RADIUS_KM = 100;
 
 const sightings = () => getDb().collection(COLLECTIONS.SIGHTINGS);
 const iso = (timestamp) => (timestamp?.toDate ? timestamp.toDate().toISOString() : null);
@@ -152,7 +155,23 @@ export async function listMine(uid) {
     .map((data) => toApi(data, uid));
 }
 
-export async function listPublic(viewerUid, { before, limit }) {
+async function listPublicNear(viewerUid, { lat, lng, radiusKm = DEFAULT_NEAR_RADIUS_KM, limit }) {
+  const center = { lat, lng };
+  const snap = await sightings().orderBy('publicAt', 'desc').limit(MAX_NEAR_SCAN).get();
+
+  const items = snap.docs
+    .map((doc) => doc.data())
+    .filter((data) => data.visibility === VISIBILITY.PUBLIC)
+    .map((data) => toApi(data, viewerUid))
+    .filter((item) => item.location && distanceKm(center, item.location) <= radiusKm)
+    .slice(0, limit);
+
+  return { items, hasMore: false, nextBefore: null };
+}
+
+export async function listPublic(viewerUid, { before, limit, lat, lng, radiusKm }) {
+  if (hasPoint({ lat, lng })) return listPublicNear(viewerUid, { lat, lng, radiusKm, limit });
+
   let query = sightings().orderBy('publicAt', 'desc');
   if (before) {
     const cursor = await sightings().doc(before).get();

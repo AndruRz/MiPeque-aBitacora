@@ -5,13 +5,15 @@ import GroupFilter from '../../components/Species/GroupFilter/GroupFilter';
 import SpeciesList from '../../components/Species/SpeciesList/SpeciesList';
 import SpeciesSearchBar from '../../components/Species/SpeciesSearchBar/SpeciesSearchBar';
 import { useSpeciesBrowser } from '../../hooks/useSpeciesBrowser';
+import { useZone } from '../../hooks/useZone';
 import styles from './Species.module.scss';
 
 export default function Species() {
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
   const [group, setGroup] = useState('todos');
-  const browser = useSpeciesBrowser({ query, group });
+  const { cell } = useZone();
+  const browser = useSpeciesBrowser({ query, group, zoneKey: cell });
 
   return (
     <Screen tabbed>

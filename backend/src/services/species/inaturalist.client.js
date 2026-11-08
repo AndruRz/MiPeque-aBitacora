@@ -30,14 +30,20 @@ export async function getTaxon(id) {
   return data?.results?.[0] ?? null;
 }
 
-export async function getSpeciesCounts({ iconicTaxa, page, perPage }) {
+export async function getSpeciesCounts({ iconicTaxa, page, perPage, near }) {
   const params = {
-    place_id: String(env.species.inatPlaceId),
     preferred_place_id: String(env.species.inatPlaceId),
     verifiable: 'true',
     page: String(page),
     per_page: String(perPage),
   };
+  if (near) {
+    params.lat = String(near.lat);
+    params.lng = String(near.lng);
+    params.radius = String(near.radiusKm);
+  } else {
+    params.place_id = String(env.species.inatPlaceId);
+  }
   if (iconicTaxa) params.iconic_taxa = iconicTaxa;
   const data = await get('/observations/species_counts', params);
   return { results: data?.results ?? [], total: data?.total_results ?? 0 };

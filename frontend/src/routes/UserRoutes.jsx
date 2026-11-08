@@ -12,6 +12,7 @@ import CompanionReactions from "../components/Companion/CompanionReactions";
 import VoicePrompt from "../components/Companion/VoicePrompt";
 import LazyPage from "../components/Shared/LazyPage";
 import Menu from "../components/Shared/Menu";
+import ZoneProvider from "../context/ZoneProvider";
 import { useAuth } from "../hooks/useAuth";
 import { useBackgroundSync } from "../hooks/useBackgroundSync";
 import { OnboardingOnly, ReadyOnly } from "./guards";
@@ -35,7 +36,7 @@ export default function UserRoutes() {
   useBackgroundSync(user); // sube los avistamientos pendientes cuando hay internet
 
   return (
-    <>
+    <ZoneProvider>
       <IonTabs>
         <IonRouterOutlet>
           <Route
@@ -164,6 +165,6 @@ export default function UserRoutes() {
       </IonTabs>
       <CompanionReactions />
       <VoicePrompt />
-    </>
+    </ZoneProvider>
   );
 }

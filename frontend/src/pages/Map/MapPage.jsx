@@ -15,19 +15,22 @@ import {
   MAP_TILES_URL,
   sightingTitle,
 } from '../../helpers/sightings';
+import { distanceKm } from '../../helpers/geo';
 import { useAuth } from '../../hooks/useAuth';
 import { useMySightings } from '../../hooks/useMySightings';
 import { useResource } from '../../hooks/useResource';
-import { fetchPublicSightings } from '../../services/sightingService';
+import { useZone } from '../../hooks/useZone';
+import { fetchPublicNear } from '../../services/sightingService';
 import styles from './MapPage.module.scss';
 
 const COMMUNITY_POINTS = 100;
+const COMMUNITY_KM = 100;
+const ZONE_ZOOM = 13;
 
-// Función estable para useResource: los últimos avistamientos públicos
-const loadCommunity = () => fetchPublicSightings({ limit: COMMUNITY_POINTS }).then((data) => data.items);
+const loadCommunity = (zoneKey) => fetchPublicNear(zoneKey, { limit: COMMUNITY_POINTS, radiusKm: COMMUNITY_KM });
 
-/** Ajusta el mapa para que se vean todos los pines. Si la persona mueve el mapa, deja de ajustarlo. */
-function FitToPoints({ points }) {
+/** Muestra primero la zona de la persona y los pines que tiene cerca. Si mueve el mapa, deja de ajustarlo. */
+function FitToPoints({ points, zone }) {
   const map = useMap();
   const touched = useRef(false);
 
@@ -41,9 +44,21 @@ function FitToPoints({ points }) {
   }, [map]);
 
   useEffect(() => {
-    if (touched.current || points.length === 0) return;
+    if (touched.current) return;
+
+    if (zone) {
+      const near = points.filter((point) => distanceKm(zone, point) <= COMMUNITY_KM);
+      if (near.length === 0) {
+        map.setView([zone.lat, zone.lng], ZONE_ZOOM);
+        return;
+      }
+      map.fitBounds([[zone.lat, zone.lng], ...near.map((point) => [point.lat, point.lng])], { padding: [40, 40], maxZoom: 15 });
+      return;
+    }
+
+    if (points.length === 0) return;
     map.fitBounds(points.map((point) => [point.lat, point.lng]), { padding: [40, 40], maxZoom: 15 });
-  }, [map, points]);
+  }, [map, points, zone]);
 
   return null;
 }
@@ -72,7 +87,8 @@ export default function MapPage() {
   const navigate = useNavigate();
   const { user } = useAuth();
   const mine = useMySightings(user.uid);
-  const community = useResource(loadCommunity, user.uid);
+  const { zone, key: zoneKey } = useZone();
+  const community = useResource(loadCommunity, zoneKey);
   const [showMine, setShowMine] = useState(true);
   const [showCommunity, setShowCommunity] = useState(true);
 
@@ -117,7 +133,7 @@ export default function MapPage() {
           </button>
         </div>
 
-        <MapContainer center={DEFAULT_MAP_CENTER} zoom={DEFAULT_MAP_ZOOM} minZoom={2} scrollWheelZoom={false} className={styles.map}>
+        <MapContainer center={zone ? [zone.lat, zone.lng] : DEFAULT_MAP_CENTER} zoom={zone ? ZONE_ZOOM : DEFAULT_MAP_ZOOM} minZoom={2} scrollWheelZoom={false} className={styles.map}>
           <TileLayer url={MAP_TILES_URL} attribution={MAP_ATTRIBUTION} maxZoom={19} />
           {visibleCommunity.map((sighting) => (
             <SightingPin key={sighting.id} sighting={sighting} icon={PIN_COMMUNITY} onOpen={open} />
@@ -125,7 +141,7 @@ export default function MapPage() {
           {visibleMine.map((sighting) => (
             <SightingPin key={sighting.id} sighting={sighting} icon={PIN_MINE} onOpen={open} />
           ))}
-          <FitToPoints points={points} />
+          <FitToPoints points={points} zone={zone} />
           <MapResizer />
         </MapContainer>
 
