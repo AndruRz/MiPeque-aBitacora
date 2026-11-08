@@ -13,3 +13,29 @@
   font-size: 17px;
   line-height: 1.4;
 }
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 360px;
+  margin-top: 24px;
+  text-align: left;
+}
+
+.formTitle {
+  margin: 0;
+  color: var(--color-charcoal);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.ok {
+  margin: 0;
+  color: var(--color-green-press);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+}

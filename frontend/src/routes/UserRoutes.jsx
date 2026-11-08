@@ -12,6 +12,7 @@ import CompanionReactions from "../components/Companion/CompanionReactions";
 import VoicePrompt from "../components/Companion/VoicePrompt";
 import LazyPage from "../components/Shared/LazyPage";
 import Menu from "../components/Shared/Menu";
+import NotificationsProvider from "../context/NotificationsProvider";
 import ZoneProvider from "../context/ZoneProvider";
 import { useAuth } from "../hooks/useAuth";
 import { useBackgroundSync } from "../hooks/useBackgroundSync";
@@ -25,6 +26,9 @@ const Settings = lazy(() => import("../pages/Settings/Settings"));
 const SettingsInfo = lazy(() => import("../pages/SettingsInfo/SettingsInfo"));
 const ChangeCompanion = lazy(() => import("../pages/ChangeCompanion/ChangeCompanion"));
 const ChangePassword = lazy(() => import("../pages/ChangePassword/ChangePassword"));
+const EditProfile = lazy(() => import("../pages/EditProfile/EditProfile"));
+const Notifications = lazy(() => import("../pages/Notifications/Notifications"));
+const NotificationSettings = lazy(() => import("../pages/NotificationSettings/NotificationSettings"));
 
 /**
  * Rutas con sesión iniciada (/app/...).
@@ -37,6 +41,7 @@ export default function UserRoutes() {
 
   return (
     <ZoneProvider>
+      <NotificationsProvider>
       <IonTabs>
         <IonRouterOutlet>
           <Route
@@ -144,6 +149,30 @@ export default function UserRoutes() {
             }
           />
           <Route
+            path="perfil/ajustes/perfil"
+            element={
+              <ReadyOnly>
+                <LazyPage><EditProfile /></LazyPage>
+              </ReadyOnly>
+            }
+          />
+          <Route
+            path="perfil/ajustes/notificaciones"
+            element={
+              <ReadyOnly>
+                <LazyPage><NotificationSettings /></LazyPage>
+              </ReadyOnly>
+            }
+          />
+          <Route
+            path="notificaciones"
+            element={
+              <ReadyOnly>
+                <LazyPage><Notifications /></LazyPage>
+              </ReadyOnly>
+            }
+          />
+          <Route
             path="perfil/ajustes/contrasena"
             element={
               <ReadyOnly>
@@ -165,6 +194,7 @@ export default function UserRoutes() {
       </IonTabs>
       <CompanionReactions />
       <VoicePrompt />
+      </NotificationsProvider>
     </ZoneProvider>
   );
 }

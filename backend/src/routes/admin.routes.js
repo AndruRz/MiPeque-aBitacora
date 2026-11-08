@@ -4,6 +4,7 @@ import { authenticate } from '../middlewares/auth.middleware.js';
 import { requireRole } from '../middlewares/role.middleware.js';
 import { validate } from '../middlewares/validate.middleware.js';
 import { ROLES } from '../utils/constants.js';
+import { broadcastSchema } from '../validators/notification.validator.js';
 import {
   listUsersQuerySchema,
   setRoleSchema,
@@ -28,5 +29,8 @@ router.patch(
   validate(setStatusSchema),
   controller.setUserStatus
 );
+
+// Aviso para todas las personas activas (bandeja + push)
+router.post('/notifications/broadcast', validate(broadcastSchema), controller.broadcastNotification);
 
 export default router;

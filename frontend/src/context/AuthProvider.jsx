@@ -10,6 +10,7 @@ import {
   setTokenListener,
   setTokens,
 } from '../services/api';
+import { cancelLocalNotifications, teardownNotifications } from '../services/pushNotifications';
 import * as storage from '../services/storage';
 import { STORAGE_KEYS } from '../helpers/constants';
 import { getEntryPath } from '../helpers/general';
@@ -25,6 +26,7 @@ export default function AuthProvider({ children }) {
   const [tutorialDone, setTutorialDone] = useState(false);
 
   const clearSession = useCallback(async () => {
+    cancelLocalNotifications().catch(() => {}); // sin sesión no deben seguir llegando recordatorios
     setTokens(null);
     await storage.removeItem(STORAGE_KEYS.tokens);
     await storage.removeItem(STORAGE_KEYS.profile);
@@ -117,6 +119,8 @@ export default function AuthProvider({ children }) {
   const register = useCallback(async (data) => startSession(await authService.register(data)), [startSession]);
 
   const logout = useCallback(async () => {
+    // Primero se quita este celular de las notificaciones (necesita la sesión); si tarda, no se espera más de 3 s
+    await Promise.race([teardownNotifications().catch(() => {}), new Promise((resolve) => setTimeout(resolve, 3000))]);
     authService.logout().catch(() => {}); // el servidor invalida tokens; si no hay red, igual cerramos aquí
     await clearSession();
   }, [clearSession]);

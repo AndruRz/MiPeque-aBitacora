@@ -219,4 +219,6 @@ export async function assertPublic(id) {
   if (!snap.exists || snap.data().visibility !== VISIBILITY.PUBLIC) {
     throw notFound('Este avistamiento no tiene foro');
   }
+  const { ownerUid, species } = snap.data();
+  return { ownerUid, species: species ?? null };
 }

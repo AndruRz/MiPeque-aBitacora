@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom';
+import NotificationBell from '../../components/Notifications/NotificationBell';
 import MissionCard from '../../components/Companion/MissionCard';
 import ProgressCard from '../../components/Companion/ProgressCard';
 import CompanionTip from '../../components/Home/CompanionTip';
@@ -38,7 +39,10 @@ export default function Home() {
   return (
     <Screen tabbed>
       <div className={styles.page}>
-        <h1 className={styles.title}>¡Hola, {firstName(user?.displayName)}!</h1>
+        <div className={styles.headerRow}>
+          <h1 className={styles.title}>¡Hola, {firstName(user?.displayName)}!</h1>
+          <NotificationBell />
+        </div>
 
         <CompanionTip companionId={user?.companion} />
 

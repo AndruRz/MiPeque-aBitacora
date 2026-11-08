@@ -1,0 +1,38 @@
+.bell {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 2px solid var(--color-line);
+  border-radius: 50%;
+  background: var(--color-paper-white);
+  color: var(--color-charcoal);
+  font-size: 24px;
+  cursor: pointer;
+
+  &:active {
+    background: var(--color-surface);
+  }
+}
+
+.badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  box-sizing: border-box;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border: 2px solid var(--color-paper-white);
+  border-radius: 999px;
+  background: var(--color-error);
+  color: var(--color-paper-white);
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 18px;
+  text-align: center;
+}

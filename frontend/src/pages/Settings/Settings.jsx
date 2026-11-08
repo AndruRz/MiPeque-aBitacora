@@ -2,8 +2,10 @@ import {
   documentTextOutline,
   informationCircleOutline,
   lockClosedOutline,
+  notificationsOutline,
   pawOutline,
   peopleOutline,
+  personOutline,
   shieldCheckmarkOutline,
 } from 'ionicons/icons';
 import { useNavigate } from 'react-router-dom';
@@ -54,6 +56,18 @@ export default function Settings() {
       </Group>
 
       <Group title="Cuenta">
+        <SettingsRow
+          icon={personOutline}
+          label="Editar mi información"
+          hint="Nombre, edad, gustos"
+          onClick={go('perfil')}
+        />
+        <SettingsRow
+          icon={notificationsOutline}
+          label="Notificaciones"
+          hint="Avisos, recordatorios y horario"
+          onClick={go('notificaciones')}
+        />
         <SettingsRow icon={lockClosedOutline} label="Cambiar contraseña" onClick={go('contrasena')} />
       </Group>
 

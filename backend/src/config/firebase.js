@@ -45,4 +45,7 @@ export const getDb = () => getFirebaseApp().firestore();
 /** Realtime Database: comentarios / foro en tiempo real (próximo apartado) */
 export const getRealtimeDb = () => getFirebaseApp().database();
 
+/** Firebase Cloud Messaging: notificaciones push */
+export const getMessaging = () => getFirebaseApp().messaging();
+
 export { admin };

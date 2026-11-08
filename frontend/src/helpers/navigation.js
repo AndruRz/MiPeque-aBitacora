@@ -6,6 +6,7 @@ const ONBOARDING_BACK = {
 };
 
 const PARENTS = [
+  ['/app/notificaciones', '/app/home'],
   ['/app/perfil/ajustes/', '/app/perfil/ajustes'],
   ['/app/perfil/ajustes', '/app/perfil'],
   ['/app/bitacora/', '/app/bitacora'],

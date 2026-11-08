@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "419353777937",
+    "firebase_url": "https://desarrolloappmoviles-67724-default-rtdb.firebaseio.com",
+    "project_id": "desarrolloappmoviles-67724",
+    "storage_bucket": "desarrolloappmoviles-67724.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:419353777937:android:2ec4711c173bcd95bc1eb0",
+        "android_client_info": {
+          "package_name": "com.bio.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBKclfYgIpx5z_mUyo5CLLmOSwaYErMfak"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
