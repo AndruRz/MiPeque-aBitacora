@@ -1,4 +1,4 @@
-package com.biocali.app;
+package com.bio.app;
 
 import com.getcapacitor.BridgeActivity;
 
