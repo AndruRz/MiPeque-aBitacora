@@ -44,9 +44,8 @@ La función de identificación envía una imagen al backend, que solicita a Goog
 
 La solución está dividida en una aplicación móvil y un backend. React organiza la interfaz en componentes y estados; Ionic proporciona componentes de interfaz móvil y navegación; Vite gestiona el entorno de desarrollo y la compilación. Capacitor conecta el código web con Android y con capacidades del dispositivo, como cámara, geolocalización, voz y almacenamiento. En el mapa se emplean Leaflet y los mosaicos de OpenStreetMap. Esta combinación mantiene una base web común y permite empaquetar la experiencia móvil.
 
-Tabla 1
+**Tabla 1.** Tecnologías principales y función en el sistema
 
-Tecnologías principales y función en el sistema
 | Capa | Tecnología | Función en Mi Pequeña Bitácora |
 |---|---|---|
 | Interfaz móvil | Ionic React 9, React 19 y Vite | Componentes, pantallas, navegación y compilación de la aplicación. |
