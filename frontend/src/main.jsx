@@ -14,9 +14,12 @@ import '@fontsource/nunito/latin-900.css';
 
 import './theme/global.scss';
 import App from './App.jsx';
+import ErrorBoundary from './components/Shared/ErrorBoundary.jsx';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <App />
+    <ErrorBoundary>
+      <App />
+    </ErrorBoundary>
   </StrictMode>
 );
