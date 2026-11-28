@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { NotificationsContext } from './notificationsContext';
+import { DEFAULT_PREFS, NotificationsContext } from './notificationsContext';
 import { friendlyError } from '../helpers/general';
 import { SYNC, VISIBILITY } from '../helpers/sightings';
 import { useAuth } from '../hooks/useAuth';
@@ -8,8 +8,6 @@ import * as service from '../services/notificationService';
 import * as push from '../services/pushNotifications';
 import { listSightings } from '../services/sightingStore';
 import { getItem, setItem } from '../services/storage';
-
-export const DEFAULT_PREFS = { comments: true, announcements: true, daily: true, reminders: true, pending: true, hour: 9 };
 
 const prefsKey = (uid) => `bitacora.notificationPrefs.${uid}`;
 
@@ -40,7 +38,21 @@ export default function NotificationsProvider({ children }) {
   const nextBefore = useRef(null);
   const loadedRef = useRef(false);
   const prefsRef = useRef(DEFAULT_PREFS);
-  prefsRef.current = prefs;
+  // Cuando cambia el usuario se vacía el estado de la sesión anterior (se ajusta durante el render, sin efecto extra)
+  const [stateUid, setStateUid] = useState(uid);
+  if (stateUid !== uid) {
+    setStateUid(uid);
+    setItems([]);
+    setHasMore(false);
+    setLoaded(false);
+    setUnread(0);
+    setPrefsLoaded(false);
+  }
+
+  // Las preferencias más recientes para los eventos del celular (los refs se actualizan en un efecto, no al renderizar)
+  useEffect(() => {
+    prefsRef.current = prefs;
+  }, [prefs]);
 
   const refreshUnread = useCallback(async () => {
     if (!uid) return;
@@ -125,16 +137,12 @@ export default function NotificationsProvider({ children }) {
 
   // Preferencias: primero las guardadas en el celular (sirven sin internet), luego las del servidor
   useEffect(() => {
-    setItems([]);
-    setHasMore(false);
-    setLoaded(false);
-    setUnread(0);
-    setPrefsLoaded(false);
     loadedRef.current = false;
     if (!uid) return undefined;
 
     let cancelled = false;
     (async () => {
+      refreshUnread();
       const cached = await getItem(prefsKey(uid));
       if (!cancelled && cached) setPrefs({ ...DEFAULT_PREFS, ...cached });
       try {
@@ -149,7 +157,6 @@ export default function NotificationsProvider({ children }) {
         if (!cancelled) setPrefsLoaded(true);
       }
     })();
-    refreshUnread();
     return () => {
       cancelled = true;
     };
@@ -191,7 +198,9 @@ export default function NotificationsProvider({ children }) {
 
   // Lo que hacen los eventos del celular, siempre con las funciones más recientes
   const actions = useRef({});
-  actions.current = { navigate, reload, refreshUnread, markRead };
+  useEffect(() => {
+    actions.current = { navigate, reload, refreshUnread, markRead };
+  });
 
   // Celular: canales, permiso, token de Firebase y qué hacer al llegar o tocar una notificación
   useEffect(() => {
