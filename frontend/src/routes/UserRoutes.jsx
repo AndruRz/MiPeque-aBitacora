@@ -1,6 +1,7 @@
 import { lazy } from "react";
-import { IonRouterOutlet, IonTabs } from "@ionic/react";
+import { IonRouterOutlet, IonTabs, IonIcon, IonLabel, IonTabBar, IonTabButton } from "@ionic/react";
 import { Navigate, Route } from "react-router-dom";
+import { homeOutline, journalOutline, locationOutline, pawOutline, personOutline } from 'ionicons/icons';
 import Tutorial from "../pages/Tutorial/Tutorial";
 import Companion from "../pages/Companion/Companion";
 import ProfileSetup from "../pages/ProfileSetup/ProfileSetup";
@@ -11,12 +12,21 @@ import Profile from "../pages/Profile/Profile";
 import CompanionReactions from "../components/Companion/CompanionReactions";
 import VoicePrompt from "../components/Companion/VoicePrompt";
 import LazyPage from "../components/Shared/LazyPage";
-import Menu from "../components/Shared/Menu";
+import { useKeyboardOpen } from '../hooks/useKeyboardOpen';
+import menuStyles from '../components/Shared/Menu.module.scss';
 import NotificationsProvider from "../context/NotificationsProvider";
 import ZoneProvider from "../context/ZoneProvider";
 import { useAuth } from "../hooks/useAuth";
 import { useBackgroundSync } from "../hooks/useBackgroundSync";
 import { OnboardingOnly, ReadyOnly } from "./guards";
+
+const TABS = [
+  { tab: 'home', href: '/app/home', label: 'Inicio', icon: homeOutline },
+  { tab: 'bitacora', href: '/app/bitacora', label: 'Bitácora', icon: journalOutline },
+  { tab: 'mapa', href: '/app/mapa', label: 'Mapa', icon: locationOutline },
+  { tab: 'especies', href: '/app/especies', label: 'Especies', icon: pawOutline },
+  { tab: 'perfil', href: '/app/perfil', label: 'Perfil', icon: personOutline },
+];
 
 const NewSighting = lazy(() => import("../pages/NewSighting/NewSighting"));
 const SightingDetail = lazy(() => import("../pages/SightingDetail/SightingDetail"));
@@ -38,6 +48,9 @@ const NotificationSettings = lazy(() => import("../pages/NotificationSettings/No
 export default function UserRoutes() {
   const { user } = useAuth();
   useBackgroundSync(user); // sube los avistamientos pendientes cuando hay internet
+
+  const keyboardOpen = useKeyboardOpen();
+  const visible = user?.onboardingCompleted === true && !keyboardOpen;
 
   return (
     <ZoneProvider>
@@ -190,7 +203,14 @@ export default function UserRoutes() {
           />
           <Route path="*" element={<Navigate to="/app/home" replace />} />
         </IonRouterOutlet>
-        <Menu />
+        <IonTabBar slot="bottom" className={menuStyles.bar} style={visible ? undefined : { display: 'none' }}>
+          {TABS.map(({ tab, href, label, icon }) => (
+            <IonTabButton key={tab} tab={tab} href={href} className={menuStyles.btn}>
+              <IonIcon icon={icon} aria-hidden="true" />
+              <IonLabel className={menuStyles.label}>{label}</IonLabel>
+            </IonTabButton>
+          ))}
+        </IonTabBar>
       </IonTabs>
       <CompanionReactions />
       <VoicePrompt />
