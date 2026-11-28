@@ -14,7 +14,7 @@ jobs:
     env:
       VITE_API_URL: https://mipeque-abitacora.onrender.com/api
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-node@v4
         with:
@@ -56,7 +56,7 @@ jobs:
     # Informativo: si el emulador de GitHub no arranca, no bloquea el PR.
     continue-on-error: true
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: actions/download-artifact@v4
         with:
