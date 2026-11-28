@@ -1,0 +1,48 @@
+name: APK de depuración
+
+on:
+  push:
+    branches: [main, ci/apk-debug]
+  workflow_dispatch:
+
+jobs:
+  apk:
+    name: Compilar APK
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    env:
+      VITE_API_URL: https://mipeque-abitacora.onrender.com/api
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Dependencias y compilación web
+        run: |
+          npm ci
+          npm run build
+
+      - name: Sincronizar con Android
+        run: npx cap sync android
+
+      - name: Compilar el APK
+        working-directory: frontend/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mi-pequena-bitacora-apk
+          path: frontend/android/app/build/outputs/apk/debug/app-debug.apk
