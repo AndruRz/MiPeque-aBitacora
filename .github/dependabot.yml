@@ -1,4 +1,5 @@
-# Actualizaciones y correcciones de seguridad de dependencias, solas y con PR
+# Actualizaciones menores y de seguridad de dependencias, solas y con PR.
+# Los saltos de versión mayor se omiten para no romper la app sin revisarlos.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -6,12 +7,21 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: npm
     directory: /backend
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
