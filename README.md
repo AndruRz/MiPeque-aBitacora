@@ -40,7 +40,7 @@ Está pensada para cualquier lugar del mundo. La zona inicial de datos y del map
 | Prototipo de las pantallas principales (hecho con ChatGPT; código en la rama `prototipo`) | https://proyecto-final-prototipo--portafoliodesarrollomovil.netlify.app |
 | Repositorio frontend | https://github.com/AndruRz/MiPeque-aBitacora (carpeta `frontend/`) |
 | Repositorio backend | https://github.com/AndruRz/MiPeque-aBitacora (carpeta `backend/`) |
-| Backend desplegado (Render) | _Por completar_ |
+| Backend desplegado (Render) | https://mipeque-abitacora.onrender.com/api (salud: `/api/health`) |
 | Documento de alcance y tecnologías | [`docs/ALCANCE.md`](docs/ALCANCE.md) y [informe en Word](docs/Informe%20Mi%20Pequena%20Bitacora.docx) |
 
 ---
@@ -145,7 +145,7 @@ El backend está desplegado como **Web Service** en [Render](https://render.com)
 | Comando de instalación | `npm install` |
 | Comando de inicio | `npm start` |
 | Comprobación de salud | `GET /api/health` |
-| URL pública | _Por completar_ |
+| URL pública | https://mipeque-abitacora.onrender.com |
 
 Variables de entorno que se configuran en el panel de Render:
 
