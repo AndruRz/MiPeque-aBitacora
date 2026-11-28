@@ -31,17 +31,17 @@ Está pensada para cualquier lugar del mundo. La zona inicial de datos y del map
 
 | Integrante | Rama | Aporte principal |
 |---|---|---|
-| _Nombre 1_ | `feature/...` | _Por completar_ |
-| _Nombre 2_ | `feature/...` | _Por completar_ |
-| _Nombre 3_ | `feature/...` | _Por completar_ |
+| André Rodríguez | `main` | Backend, aplicación Ionic, identificación con IA, foros y notificaciones |
+| Julián Viafara | `prototipo`, `fix/startup-crash-and-navigation` | Prototipo de las pantallas principales, informe del proyecto, arreglo del arranque y de la navegación |
+| Sergio Gómez | `fix/paquete-android-notificaciones` | Diagnóstico del fallo de notificaciones y del paquete Android, prototipo publicado, revisión y entrega documental |
 
 | Entregable | Enlace |
 |---|---|
-| Prototipo en Lovable | _Por completar_ |
-| Repositorio frontend | _Por completar_ |
-| Repositorio backend | _Por completar_ |
+| Prototipo de las pantallas principales (hecho con ChatGPT; código en la rama `prototipo`) | https://proyecto-final-prototipo--portafoliodesarrollomovil.netlify.app |
+| Repositorio frontend | https://github.com/AndruRz/MiPeque-aBitacora (carpeta `frontend/`) |
+| Repositorio backend | https://github.com/AndruRz/MiPeque-aBitacora (carpeta `backend/`) |
 | Backend desplegado (Render) | _Por completar_ |
-| Documento de alcance y tecnologías | [`docs/ALCANCE.md`](docs/ALCANCE.md) _(por completar)_ |
+| Documento de alcance y tecnologías | [`docs/ALCANCE.md`](docs/ALCANCE.md) y [informe en Word](docs/Informe%20Mi%20Pequena%20Bitacora.docx) |
 
 ---
 
@@ -296,7 +296,7 @@ La misión del día no se guarda: se deduce de lo que la persona hizo hoy (un lu
 | Backend a libre demanda | Express con Firebase, Cloudinary, Gemini y fuentes de especies |
 | Chat, mapas u otros con base de datos en tiempo real | Foros en Realtime Database y mapa de la comunidad |
 | Almacenamiento en base de datos, login y registro reales, transacción de datos | Firebase Auth, Firestore, transacciones al guardar avistamientos |
-| Documento de alcance y tecnologías en Git | [`docs/ALCANCE.md`](docs/ALCANCE.md) _(por completar)_ |
+| Documento de alcance y tecnologías en Git | [`docs/ALCANCE.md`](docs/ALCANCE.md) y [informe en Word](docs/Informe%20Mi%20Pequena%20Bitacora.docx) |
 | Ramas mezcladas en `main` | _Por confirmar al entregar_ |
 | README con integrantes, prototipo y APIs | Este documento |
 
