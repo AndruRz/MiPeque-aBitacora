@@ -431,7 +431,7 @@ Para cambiar el lugar por defecto:
 cd backend
 npm test
 ```
-Son 41 pruebas automáticas que cubren el cliente de Gemini, el procesamiento de imágenes, la resolución de especies y los estados de la identificación con IA.
+Son 47 pruebas automáticas (`npm test` en `backend/`) que cubren el cliente de Gemini, el procesamiento de imágenes, la resolución de especies y los estados de la identificación con IA.
 
 ---
 
