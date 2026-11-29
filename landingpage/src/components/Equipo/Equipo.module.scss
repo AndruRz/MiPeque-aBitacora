@@ -1,0 +1,88 @@
+@use '../../styles/mixins' as *;
+
+.section {
+  @include section-shell;
+}
+
+.inner {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-40);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+}
+
+.title {
+  @include section-headline;
+}
+
+.sub {
+  @include body;
+  margin: 0;
+  max-width: 520px;
+}
+
+.grid {
+  display: grid;
+  gap: var(--spacing-48) var(--spacing-32);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include up($bp-sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include up($bp-md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-8);
+  text-align: center;
+}
+
+// Círculo de color; el personaje flota dentro y salta al tocarlo
+.photo {
+  display: grid;
+  place-items: center;
+  width: min(100%, 320px);
+  aspect-ratio: 1;
+  margin-bottom: var(--spacing-12);
+  padding: 6%;
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-feather);
+  font-weight: 900;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--color-charcoal);
+}
+
+.meta {
+  margin: 0;
+  font-weight: 900;
+  font-size: 1.0625rem;
+  color: var(--color-spark-blue);
+}
+
+.bio {
+  @include body;
+  margin: 0;
+  max-width: 320px;
+  font-size: 1rem;
+}

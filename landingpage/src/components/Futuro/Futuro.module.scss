@@ -1,0 +1,38 @@
+@use '../../styles/mixins' as *;
+
+.section {
+  @include section-shell;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  margin: var(--spacing-8) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-16);
+}
+
+.icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--color-faded-gray);
+  border-radius: var(--radius);
+  font-size: 1.25rem;
+}
+
+.itemText {
+  font-weight: 900;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  color: var(--color-charcoal);
+}

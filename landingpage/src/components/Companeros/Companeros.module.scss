@@ -1,0 +1,159 @@
+@use '../../styles/mixins' as *;
+
+.section {
+  @include section-shell;
+}
+
+.inner {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-32);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+}
+
+.title {
+  @include section-headline;
+}
+
+.sub {
+  @include body;
+  margin: 0;
+  max-width: 480px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-12);
+}
+
+.tab {
+  @include button-reset;
+  @include focus-ring;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding: 6px 18px 6px 8px;
+  border: 2px solid var(--color-faded-gray);
+  border-radius: var(--radius);
+  font-weight: 900;
+  font-size: 1rem;
+  color: var(--color-pencil-gray);
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+
+  img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+  }
+
+  &:hover {
+    border-color: var(--color-eager-green);
+  }
+
+  &:active {
+    transform: translateY(2px);
+  }
+}
+
+.tabActive {
+  border-color: var(--color-eager-green);
+  background: var(--color-storybook-green);
+  color: var(--color-night-ink);
+}
+
+.panel {
+  display: grid;
+  gap: var(--spacing-32);
+  align-items: center;
+
+  @include up($bp-md) {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-64);
+  }
+}
+
+.stage {
+  @include button-reset;
+  @include focus-ring;
+  position: relative;
+  justify-self: center;
+  width: min(100%, 400px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--bg);
+  transition: background-color 0.3s ease;
+  touch-action: manipulation;
+}
+
+.pose {
+  position: absolute;
+  left: 50%;
+  bottom: 2%;
+  width: 92%;
+  height: 92%;
+  object-fit: contain;
+  transform: translateX(-50%);
+  user-select: none;
+  animation: swap 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  max-width: 480px;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-feather);
+  font-weight: 900;
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-charcoal);
+}
+
+.meta {
+  margin: 0;
+  font-weight: 900;
+  font-size: 1.1875rem;
+  color: var(--color-spark-blue);
+}
+
+.story {
+  @include body;
+  margin: 0;
+}
+
+.preload {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes swap {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(18px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%);
+  }
+}
+
+@include reduced {
+  .pose {
+    animation: none;
+  }
+}

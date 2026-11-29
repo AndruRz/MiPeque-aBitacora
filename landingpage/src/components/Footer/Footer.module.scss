@@ -1,0 +1,80 @@
+@use '../../styles/mixins' as *;
+
+.footer {
+  padding: var(--spacing-48) var(--spacing-24) var(--spacing-32);
+  background: var(--color-eager-green);
+  color: var(--color-night-ink);
+}
+
+.inner {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-32);
+
+  @include up($bp-md) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-16);
+
+  img {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-feather);
+  font-weight: 900;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+.tag {
+  margin: 0;
+  font-weight: 700;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-8) var(--spacing-24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    @include focus-ring;
+    font-weight: 900;
+    font-size: 0.9375rem;
+    letter-spacing: 0.053em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--color-night-ink);
+    border-radius: 6px;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 2px;
+    }
+  }
+}
+
+.legal {
+  @include container;
+  margin-top: var(--spacing-32);
+  margin-bottom: 0;
+  padding-top: var(--spacing-24);
+  border-top: 2px solid rgba(0, 4, 55, 0.25);
+  font-weight: 700;
+  font-size: 0.875rem;
+}

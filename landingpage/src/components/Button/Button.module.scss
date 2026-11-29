@@ -1,0 +1,55 @@
+@use '../../styles/mixins' as *;
+
+.btn {
+  @include focus-ring;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: var(--radius);
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-size: 0.9375rem;
+  letter-spacing: 0.053em;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+
+  &:active {
+    transform: translateY(2px);
+  }
+}
+
+.primary {
+  background: var(--color-eager-green);
+  color: var(--color-paper-white);
+  border: 2px solid var(--color-eager-green);
+
+  &:hover {
+    background: var(--color-eager-green-dark);
+    border-color: var(--color-eager-green-dark);
+  }
+}
+
+.outline {
+  background: transparent;
+  color: var(--color-spark-blue);
+  border: 2px solid var(--color-faded-gray);
+
+  &:hover {
+    border-color: var(--color-spark-blue);
+  }
+}
+
+.light {
+  background: var(--color-paper-white);
+  color: var(--color-night-ink);
+  border: 2px solid var(--color-night-ink);
+
+  &:hover {
+    background: var(--color-storybook-green);
+  }
+}

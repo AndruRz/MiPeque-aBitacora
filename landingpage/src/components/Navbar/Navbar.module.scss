@@ -1,0 +1,146 @@
+@use '../../styles/mixins' as *;
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--color-paper-white);
+  border-bottom: 2px solid rgba(175, 175, 175, 0.35);
+}
+
+.inner {
+  @include container;
+  height: var(--nav-height);
+  padding-inline: var(--spacing-24);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  @include focus-ring;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+
+.logo {
+  display: block;
+  width: 40px;
+  height: 40px;
+}
+
+.name {
+  font-family: var(--font-feather);
+  font-weight: 900;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  color: var(--color-eager-green);
+}
+
+.nav {
+  display: none;
+  align-items: center;
+  gap: var(--spacing-8);
+
+  &.open {
+    display: flex;
+    position: absolute;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--spacing-16) var(--spacing-24) var(--spacing-24);
+    background: var(--color-paper-white);
+    border-bottom: 2px solid rgba(175, 175, 175, 0.35);
+  }
+
+  @include up($bp-md) {
+    display: flex;
+    gap: var(--spacing-16);
+  }
+}
+
+.link {
+  @include focus-ring;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  letter-spacing: 0.053em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-pencil-gray);
+  transition: background-color 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    background: var(--color-storybook-green);
+    color: var(--color-charcoal);
+  }
+}
+
+.cta {
+  @include up($bp-md) {
+    min-height: 44px;
+    padding-block: 10px;
+  }
+}
+
+.toggle {
+  @include button-reset;
+  @include focus-ring;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--color-faded-gray);
+  border-radius: var(--radius);
+
+  @include up($bp-md) {
+    display: none;
+  }
+}
+
+.burger {
+  position: relative;
+  width: 18px;
+  height: 2px;
+  background: var(--color-charcoal);
+  border-radius: 2px;
+  transition: background-color 0.15s ease;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 18px;
+    height: 2px;
+    background: var(--color-charcoal);
+    border-radius: 2px;
+    transition: transform 0.2s ease;
+  }
+
+  &::before {
+    top: -6px;
+  }
+
+  &::after {
+    top: 6px;
+  }
+}
+
+.burgerOpen {
+  background: transparent;
+
+  &::before {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  &::after {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+}

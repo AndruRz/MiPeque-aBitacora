@@ -1,0 +1,37 @@
+@use '../../styles/mixins' as *;
+
+.layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: size;
+
+  @include reduced {
+    display: none;
+  }
+}
+
+.piece {
+  position: absolute;
+  top: -24px;
+  left: var(--l);
+  width: var(--w);
+  height: calc(var(--w) * 1.7);
+  border-radius: 3px;
+  background: var(--c);
+  opacity: 0.9;
+  animation: fall var(--t) linear var(--d) infinite;
+}
+
+@keyframes fall {
+  from {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(var(--sway), 55cqh, 0) rotate(300deg);
+  }
+  to {
+    transform: translate3d(calc(var(--sway) * -1), calc(100cqh + 40px), 0) rotate(640deg);
+  }
+}

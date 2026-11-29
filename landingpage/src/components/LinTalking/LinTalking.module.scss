@@ -1,0 +1,104 @@
+@use '../../styles/mixins' as *;
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-8);
+  width: min(100%, 440px);
+}
+
+.bubble {
+  position: relative;
+  margin: 0;
+  padding: var(--spacing-16) var(--spacing-24);
+  border: 2px solid var(--color-faded-gray);
+  border-radius: var(--radius);
+  background: var(--color-paper-white);
+  font-weight: 700;
+  font-size: 1.1875rem;
+  line-height: 1.4;
+  color: var(--color-charcoal);
+  width: 100%;
+
+  // Cola de la burbuja apuntando a Lin
+  &::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -11px;
+    width: 18px;
+    height: 18px;
+    background: var(--color-paper-white);
+    border-right: 2px solid var(--color-faded-gray);
+    border-bottom: 2px solid var(--color-faded-gray);
+    transform: translateX(-50%) rotate(45deg);
+  }
+}
+
+// Reserva el alto final del texto para que la página no se mueva al escribir
+.ghost {
+  visibility: hidden;
+}
+
+.lin {
+  @include button-reset;
+  @include focus-ring;
+  position: relative;
+  display: block;
+  width: min(100%, 340px);
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+.base,
+.talk {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+}
+
+// La pose de hablar tiene otro encuadre que la base: se iguala de tamaño y posición
+.talk {
+  transform: translateY(-2.5%) scale(0.92);
+  transform-origin: 50% 90%;
+}
+
+.on {
+  opacity: 1;
+}
+
+// Mientras habla, un rebotito suave (sin cambiar de imagen) para que se sienta viva
+.talk.on {
+  animation: talkBob 0.9s ease-in-out infinite;
+}
+
+@keyframes talkBob {
+  0%,
+  100% {
+    transform: translateY(-2.5%) scale(0.92);
+  }
+  50% {
+    transform: translateY(-4%) scale(0.92);
+  }
+}
+
+@include reduced {
+  .base,
+  .talk {
+    transition: none;
+  }
+
+  .talk.on {
+    animation: none;
+  }
+}

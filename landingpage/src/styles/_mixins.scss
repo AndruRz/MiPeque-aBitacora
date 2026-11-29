@@ -1,0 +1,76 @@
+$bp-sm: 640px;
+$bp-md: 900px;
+
+@mixin up($bp) {
+  @media (min-width: $bp) {
+    @content;
+  }
+}
+
+@mixin reduced {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+@mixin container {
+  max-width: var(--page-max-width);
+  margin-inline: auto;
+}
+
+@mixin section-shell {
+  padding: var(--spacing-64) var(--spacing-24);
+  scroll-margin-top: var(--nav-height);
+
+  @include up($bp-md) {
+    padding-block: var(--spacing-96);
+  }
+}
+
+// Titular de sección: feather 900 en verde, 48-64px
+@mixin section-headline {
+  margin: 0;
+  font-family: var(--font-feather);
+  font-weight: 900;
+  font-size: clamp(2.125rem, 5vw, 3rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-eager-green);
+}
+
+@mixin display {
+  margin: 0;
+  font-family: var(--font-feather);
+  font-weight: 900;
+  font-size: clamp(2.5rem, 6.4vw, 4rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-eager-green);
+}
+
+@mixin body {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--color-pencil-gray);
+}
+
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 3px solid var(--color-spark-blue);
+    outline-offset: 3px;
+  }
+}
+
+@mixin button-reset {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
