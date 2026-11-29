@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useIonRouter } from '@ionic/react';
 import Screen from '../../components/Shared/Screen';
 import Button from '../../components/Shared/Button';
 import TextField from '../../components/Shared/TextField';
@@ -14,6 +15,7 @@ import styles from './Login.module.scss';
 
 export default function Login() {
   const navigate = useNavigate();
+  const ionRouter = useIonRouter();
   const { login } = useAuth();
   const { values, setErrors, bind } = useForm({ email: '', password: '' });
   const [submitting, setSubmitting] = useState(false);
@@ -36,7 +38,7 @@ export default function Login() {
     setFormError('');
     try {
       const path = await login({ email: values.email.trim(), password: values.password });
-      navigate(path, { replace: true });
+      ionRouter.push(path, 'root', 'replace');
     } catch (error) {
       setFormError(friendlyError(error));
     } finally {

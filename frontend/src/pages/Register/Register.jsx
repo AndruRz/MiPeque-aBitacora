@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useIonRouter } from '@ionic/react';
 import Screen from '../../components/Shared/Screen';
 import Button from '../../components/Shared/Button';
 import TextField from '../../components/Shared/TextField';
@@ -17,6 +18,7 @@ const FIELDS = ['displayName', 'email', 'password'];
 
 export default function Register() {
   const navigate = useNavigate();
+  const ionRouter = useIonRouter();
   const { register } = useAuth();
   const { values, setErrors, bind } = useForm({ displayName: '', email: '', password: '', confirm: '' });
   const [submitting, setSubmitting] = useState(false);
@@ -45,7 +47,7 @@ export default function Register() {
         email: values.email.trim(),
         password: values.password,
       });
-      navigate(path, { replace: true }); // → tutorial paso a paso
+      ionRouter.push(path, 'root', 'replace'); // → tutorial paso a paso
     } catch (error) {
       const fieldErrors = mapApiFieldErrors(error, FIELDS);
       if (error.status === 409) fieldErrors.email = error.message; // correo ya registrado
